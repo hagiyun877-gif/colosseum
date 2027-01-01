@@ -1,6 +1,6 @@
 // 등급, 레벨, 스킨, 모으는 것들
 export const TIER=[{n:'일반',c:'#7f97a6',k:1},{n:'희귀',c:'#2f94e8',k:1.1},{n:'영웅',c:'#a14af0',k:1.2},{n:'전설',c:'#f2a012',k:1.35},{n:'신화',c:'#f0356a',k:1.5}];
-const T=['gladius0 sica0 trident2 spear1 great2 axe0 hammer0 flail0 cestus0 pilum0 scythe2 daxe1 bow1 dual2','gladius1 sica2 trident1 spear0 great1 axe2 flail2 cestus2 daxe0 pilum1 bow2 whip2 scissor3 pilum3','gladius2 sica1 dual0 hammer2 scythe1 flail1 cestus1 scissor2 pilum2 daxe2 whip4','trident0 spear2 great0 axe1 hammer1 whip1 scissor0 bow0 spear3 whip5','dual1 scythe0 whip0 scissor1 whip3'].map(s=>s.split(' '));
+const T=['gladius0 sica0 trident2 spear1 great2 axe0 hammer0 flail0 cestus0 pilum0 scythe2 daxe1 bow1 dual2','gladius1 sica2 trident1 spear0 great1 axe2 flail2 cestus2 daxe0 pilum1 bow2 whip2 scissor3 pilum3 mason0','gladius2 sica1 dual0 hammer2 scythe1 flail1 cestus1 scissor2 pilum2 daxe2 whip4 net0 drum0','trident0 spear2 great0 axe1 hammer1 whip1 scissor0 bow0 spear3 whip5 fan0 car0','dual1 scythe0 whip0 scissor1 whip3 judge0'].map(s=>s.split(' '));
 export const tierOf=id=>Math.max(0,T.findIndex(a=>a.includes(id)));
 export const MAXL=10,COST=[60,100,160,240,340,460,600,760,950];
 export const costOf=(id,l)=>l>=MAXL?0:Math.round(COST[l-1]*TIER[tierOf(id)].k/10)*10;

@@ -54,6 +54,12 @@ scissor3:[['요정 사수','꽃잎 날개를 단 사수',420,'#4a8a4a','#e8ffd8'
 pilum0:[['붉은 혜성','창이 꼬리별처럼 날아간다',280,'#a82a2a','#ffe0c0','#1a1a3a','#d84a4a','#ff8a5a','star','flame','plume','phoenix','fire']],
 pilum1:[['숲의 수호신','뿔에서 잎이 돋는 정령',420,'#6a4a2a','#d8f0a0','#1e3a1e','#5a9a3a','#a8ff7a','vine','leaf','antler','stag','venom','#c8e08a']],
 pilum2:[['천둥 북꾼','등에 진 북이 천둥을 친다',280,'#8a3a1a','#ffe0a0','#1a2a5a','#e8a02a','#9ac8ff','bolt','drum','oni','bull','bolt']],
+net0:[['진주 사냥꾼','진주로 엮은 그물을 던진다',280,'#8ab8c8','#ffffff','#2a5a7a','#e8d0e0','#ffc8e0','coral','shell','crown','koi','water','#f0e0e8']],
+mason0:[['자수정 석공','망치가 수정 동굴에서 나왔다',280,'#5a3a8a','#e0c8ff','#2a2040','#7a5ab8','#c89aff','gem','ice','gog','bull','sand']],
+drum0:[['천둥 사슴','북을 치면 번개가 친다',420,'#3a5aa0','#f4f0d0','#1e2a5a','#4a8ad8','#8ad8ff','bolt','drum','antler','stag','bolt','#f0e8c0']],
+fan0:[['깨진 거울의 여왕','조각난 거울이 몸을 감싼다',420,'#4a4a6a','#f4f8ff','#14101e','#5a3a7a','#ff9ae0','star','fly','crown','swarm','shadow','#e8e0f8']],
+car0:[['태양 전차','해를 싣고 하늘을 달리던 전차',650,'#d8861a','#fff4b0','#a02818','#ffb04a','#ffd84a','flame','sun','plume','lion','fire']],
+judge0:[['일식의 재판관','해와 달이 함께 지켜본다',650,'#2a2440','#ffe9b0','#14101e','#5a4a8a','#ffd07a','sunm','wing','halo','eagle','holy','#3a3050']],
 pilum3:[['도깨비 불꽃','장난기 많은 도깨비 장인',280,'#2a7a6a','#c0ffe8','#3a1a4a','#2ab08a','#6affd0','lant','drum','oni','dragon','fire','#f0f8ff']]};
 const KEY=['a','b'];export const SKD={};for(const h of HEROES)SKD[h.id]=(D[h.id]||[]).map((a,i)=>({k:KEY[i],id:h.id,n:a[0],d:a[1],g:a[2],m:[a[3],a[4]],c:[a[5],a[6]],l:a[7],w:a[8],b:a[9],h:a[10],u:a[11],el:a[12],hc:a[13]}));
 export const skinOf=(id,k)=>k&&k!=='base'?(SKD[id]||[]).find(s=>s.k===k)||null:null;

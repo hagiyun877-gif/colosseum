@@ -1,4 +1,4 @@
-// 영웅 54명: 이름, 무기, 기본 공격, 기술, 필살기. 한 명씩 따로 만들었다
+// 영웅 60명: 이름, 무기, 기본 공격, 기술, 필살기. 한 명씩 따로 만들었다
 import {HEROES,H} from './data.js';
 // [시각, 동작, 값]. d 피해, r 거리나 반지름, a 부채꼴 각도, w 폭. 효과: slow 느림, stun 기절, kb 밀기, pull 당기기, bleed 지속 피해(dk 종류), ls 흡혈, ex 약한 적 추가, vul 약화
 const K=(id,n,t,era,wn,a,s,u)=>{const h=H[id];h.n=n;h.t=t;h.era=era;h.wn=wn;h.a=a;Object.assign(h.s,s);Object.assign(h.u,u)};
@@ -236,6 +236,31 @@ K('pilum3','팡루','폭죽 장인','비단 나루','폭죽 대롱',
 {an:'lob',re:1.8,tip:'벽 너머로 폭죽을 던져 터뜨린다',c:[[[.12,'lob',{max:6.6,r:1.45,d:1120,k:'keg'}]]]},
 {n:'쥐불꽃',d:'적을 쫓아가는 불꽃 셋을 풀어놓는다',k:'multi',v:'fire',r:7,cd:9,q:[[.1,'shot',{n:3,sp:.5,v:7.5,r:8.5,d:430,rad:.28,k:'ember',hm:4}]]},
 {n:'불꽃놀이',d:'고른 자리 둘레에 폭죽 일곱이 차례로 터진다',k:'rain',v:'fire',c:'#ff8ac0',fin:'boom',r:7,q:[[.15,'lob',{n:7,sp:2.5,r:1.5,d:880,k:'keg',kb:.5}],[1.1,'fin',{at:1}]]});
+// ── 새로 온 여섯. 규칙은 six.js에 있다
+K('net0','레타','그물의 사냥꾼','푸른 해협','그물과 단검',
+{an:'line',re:1.3,tip:'두 번 찌른다. 묶인 적에게는 50% 더 아프다',c:[[[.06,'line',{r:2.9,w:.42,d:560}],[.2,'line',{r:3.1,w:.42,d:620}]]]},
+{n:'그물 던지기',d:'맞은 적을 묶는다. 묶이면 구르지 못한다',k:'pull',v:'water',r:6,cd:9,q:[[.1,'shot',{v:12,r:6,d:360,rad:.52,k:'net',net:1.35,el:null}]]},
+{n:'바다의 그물',d:'큰 그물이 적들을 덮고 한곳으로 끌어모은다',k:'pull',v:'water',c:'#6ae0e8',fin:'none',r:6.5,q:[[.15,'at',{r:3.1,T:.42,d:1250,net:1.5,gather:1,el:null,fx:'net'}]]});
+K('mason0','바론','성을 쌓는 석공','무쇠 골짜기','돌망치',
+{an:'slam',re:1.75,tip:'땅을 내리쳐 돌 조각을 앞으로 튕긴다',c:[[[.16,'hit',{x:1.2,r:1.45,d:760}],[.18,'shot',{n:3,sp:.27,v:11,r:4.8,d:280,rad:.28,k:'rock'}]]]},
+{n:'돌벽',d:'4초 동안 버티는 벽 세 칸을 세운다',k:'stance',r:4.5,cd:9,q:[[.08,'wall',{n:3,T:4,r:4.5,aim:{d:4.5,r:1.4,m:1}}]]},
+{n:'무너지는 성',d:'적을 둥근 성벽에 가두고 안쪽을 무너뜨린다',k:'pillar',v:'sand',c:'#e0c090',fin:'crack',r:6.5,q:[[.1,'keep',{T:1.5,d:2100,aim:{d:6.5,r:2.5,m:1}}]]});
+K('drum0','이샤','높은 들의 북잡이','높은 들','큰 북',
+{an:'cast',re:1.05,tip:'둘레로 북소리를 낸다. 고리가 겹칠 때 치면 더 세다',c:[[[.05,'beat',{r:2.7,d:640,aim:{c:T2,r:2.7}}]]]},
+{n:'이어진 박자',d:'동료와 이어져 받는 피해를 나눈다. 혼자면 나를 지킨다',k:'buff',v:'holy',r:6.5,cd:11,q:[[.05,'link',{r:6.5,T:5,aim:{c:T2,r:6.5}}]]},
+{n:'쓰러지지 않는 노래',d:'5초 동안 둘레 동료가 체력 1로 버틴다',k:'buff',v:'holy',c:'#ffc86a',fin:'pillar',r:6.5,q:[[.1,'save',{R:6.5,T:5,aim:{c:T2,r:6.5}}],[.15,'self',{r:3,d:700}],[.3,'fin',{}]]});
+K('fan0','오르가','거울 무희','검은 늪','거울 부채',
+{an:'arc',re:1.55,tip:'거울 조각 셋을 던진다',c:[[[.08,'shot',{n:3,sp:.16,v:13,r:6.2,d:400,rad:.24,k:'shard'}]]]},
+{n:'거울 분신',d:'똑같은 분신을 남기고 잠깐 숨는다',k:'buff',v:'shadow',r:6,cd:10,q:[[.03,'clone',{T:5,h:1.4,aim:{c:T2,r:1}}]]},
+{n:'거울의 방',d:'분신 넷이 함께 싸우다가 사라질 때 터진다',k:'multi',v:'shadow',c:'#d8b0ff',fin:'slash',r:6,q:[[.1,'army',{n:4,T:4.2,a:190,d:620,aim:{c:T2,r:3.2}}]]});
+K('car0','테무르','전차 질주자','바람 초원','전차와 짧은 창',
+{an:'lob',re:1.5,tip:'달리며 창을 던진다. 빠를수록 아프다',c:[[[.08,'jav',{d:980,aim:{l:6.2,w:.8,st:1}}]]]},
+{n:'들이받기',d:'전차로 들이받는다. 벽에 박으면 나도 잠깐 기절한다',k:'thrust',r:5,cd:8.5,q:[[0,'ram',{l:5,T:.34,d:980,kb:1.7,stun:.25,aim:{l:5.5,w:1.8,st:1}}]]},
+{n:'불타는 질주',d:'4초 동안 불붙은 전차로 휩쓸고 다닌다',k:'dash',v:'fire',c:'#ff9a3a',fin:'boom',r:6,q:[[.05,'rage',{T:4,d:300,aim:{c:T2,r:1.5}}]]});
+K('judge0','에리스','별빛의 심판관','별빛 사원','저울 사슬',
+{an:'line',re:1.5,tip:'빛은 나를 회복하고, 다음 어둠은 아프게 때린다',c:[[[.1,'lite',{r:4.8,d:420,h:330,aim:{l:4.8,w:1.2,st:1}}]],[[.1,'line',{r:4.8,w:.5,d:1260,fx:'beam'}]]]},
+{n:'저울의 표식',d:'3초 동안 내가 받은 피해의 절반을 돌려준다',k:'pull',v:'holy',r:6.5,cd:9.5,q:[[.1,'shot',{v:13,r:6.5,d:420,rad:.36,k:'bolt',el:null,c:'#ffe9a0',mark:3}]]},
+{n:'마지막 저울질',d:'나와 적의 체력 비율을 가깝게 맞춘다. 큰 괴물과 탑에는 안 통한다',k:'pillar',v:'holy',c:'#ffe9a0',fin:'none',r:7,q:[[.15,'even',{aim:{c:T2,r:7}}]]});
 // ── 두 번째 기술 (영웅 레벨 3부터)
 const K2=(id,n,d,k,v,r,cd,q,x)=>{H[id].s2={n,d,k,v,r,cd,q,...x}};
 K2('gladius0','방패 던지기','방패를 던져 적 사이로 튕긴다','proj',null,6,9,[[.1,'shot',{v:12,r:6,d:520,rad:.45,k:'shield',bo:2,stun:.25}]]);
@@ -292,9 +317,15 @@ K2('whip4','별의 걸음','별빛을 남기고 순식간에 옮겨 간다','das
 K2('whip5','얼음 방패','얼음으로 몸을 감싸고 밀어낸다','stance','ice',2.4,11,[[0,'buf',{k:'guard',T:1}],[.1,'self',{r:2.4,d:420,kb:1.5,slow:1.2}]]);
 K2('scissor3','터지는 화살','맞으면 크게 터진다','proj','fire',7.5,8.5,[[.1,'shot',{v:14,r:7.5,d:420,rad:.34,k:'arrow',big:1,ex2:{r:1.8,d:620,kb:.9}}]]);
 K2('pilum3','로켓 뛰기','폭죽을 터뜨리고 뒤로 날아간다','dash','fire',4,8.5,[[0,'self',{r:2,d:640,kb:1.3}],[.02,'leap',{l:4,T:.36,h:1.5,r:.1,d:0,back:1}]]);
+K2('net0','그물 밭','바닥에 그물을 펼쳐 느려지게 한다','pull','water',5.5,10,[[.1,'zone',{at:1,r:2.1,T:4,iv:.4,d:95,slow:.9,v:'net'}]]);
+K2('mason0','벽 부수기','세운 벽을 쳐서 파편을 날린다','quake','sand',6,7,[[.1,'shat',{d:300,aim:{c:1,r:5.6}}]]);
+K2('drum0','달리는 북소리','둘레 동료가 빨라진다','buff','wind',5,10.5,[[0,'buf',{k:'haste',T:3.2,R:5.5}],[.05,'self',{r:2.2,d:260,kb:.8}]]);
+K2('fan0','자리 바꾸기','분신과 자리를 바꾼다. 분신이 있어야 쓸 수 있다','dash','shadow',9,4.5,[[.02,'swap',{aim:{c:T2,r:1}}]]);
+K2('car0','급회전','급히 돌며 모래 먼지를 남긴다','dash','sand',3.2,7.5,[[0,'turn',{aim:{l:3.6,w:1.6,st:1}}]]);
+K2('judge0','뒤집힌 저울','빛과 어둠을 바로 바꾸고 다음 공격이 세진다','stance','holy',3,4.5,[[.02,'flip',{aim:{c:T2,r:1}}]]);
 // 가까이서만 싸우는 튼튼한 영웅: 맞을 때마다 필살기가 아주 조금 찬다
 const TK='gladius0 sica0 great0 great1 great2 axe0 axe1 axe2 hammer0 hammer1 cestus0 cestus2 flail0 daxe2'.split(' ');
 // 겨냥 모양은 첫 동작에서 저절로 나온다
-const aim=q=>{const g=k=>q.filter(a=>a[1]===k).map(a=>a[2]),F=(k,f)=>{const L=g(k);return L.length?f(L[0],L):null};return F('at',o=>({d:o.max,r:o.r,m:1}))||F('lob',o=>({d:o.max,r:o.r+(o.n>1?o.sp:0),m:1}))||F('leap',o=>o.back?null:({d:o.l,r:o.r,m:1}))||F('trap',o=>({r:o.r1,m:1}))||F('zone',o=>o.at?{r:o.r,m:1}:o.fol?{c:T2,r:o.r}:o.x?{l:o.x+(o.mv||0)*o.T+o.r*(o.mv?0:1),w:o.r*2}:null)||F('dash',(o,L)=>L.every(x=>x.soft)||o.back?null:{l:L.reduce((a,x)=>a+x.l,0)+.5,w:1.7,st:o.brk?0:1})||F('fan',(o,L)=>({c:Math.max(...L.map(x=>(x.n-1)*x.sp))+.45,r:Math.max(...L.map(x=>x.x+x.r))}))||F('pos',(o,L)=>({l:Math.max(...L.map(x=>x.x+x.r)),w:3.6}))||F('seek',(o,L)=>({l:Math.max(...L.map(x=>x.x))+1,w:3.4}))||F('shot',(o,L)=>{const n=o.n||1,f=Math.max((n-1)*(o.sp||0),...L.map(x=>Math.abs(x.off||0)*2));return f>.3?{c:f+.2,r:o.r}:{l:o.r,w:(n-1)*(o.par||0)+o.rad*2+.25,st:o.brk?0:1}})||F('nova',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||F('line',(o,L)=>{const f=Math.max(...L.map(x=>Math.abs(x.off||0)*2));return f>.3?{c:f+.25,r:o.r}:{l:o.r,w:o.w*2+.3,st:o.brk?0:1}})||F('hit',(o,L)=>L.length>1||q.length>1?{l:Math.max(...L.map(x=>x.x+x.r),...g('line').map(x=>x.r)),w:o.r*1.7}:{p:o.x,r:o.r})||F('donut',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||F('arc',(o,L)=>({c:Math.min(T2,o.a+2*Math.abs(o.off||0)),r:Math.max(...L.map(x=>x.r))}))||F('hunt',o=>({c:T2,r:o.R}))||F('storm',o=>({c:T2,r:o.R}))||F('self',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||{c:T2,r:1.1}};
+const aim=q=>{const x6=q.find(a=>a[2].aim);if(x6)return {...x6[2].aim};const g=k=>q.filter(a=>a[1]===k).map(a=>a[2]),F=(k,f)=>{const L=g(k);return L.length?f(L[0],L):null};return F('at',o=>({d:o.max,r:o.r,m:1}))||F('lob',o=>({d:o.max,r:o.r+(o.n>1?o.sp:0),m:1}))||F('leap',o=>o.back?null:({d:o.l,r:o.r,m:1}))||F('trap',o=>({r:o.r1,m:1}))||F('zone',o=>o.at?{r:o.r,m:1}:o.fol?{c:T2,r:o.r}:o.x?{l:o.x+(o.mv||0)*o.T+o.r*(o.mv?0:1),w:o.r*2}:null)||F('dash',(o,L)=>L.every(x=>x.soft)||o.back?null:{l:L.reduce((a,x)=>a+x.l,0)+.5,w:1.7,st:o.brk?0:1})||F('fan',(o,L)=>({c:Math.max(...L.map(x=>(x.n-1)*x.sp))+.45,r:Math.max(...L.map(x=>x.x+x.r))}))||F('pos',(o,L)=>({l:Math.max(...L.map(x=>x.x+x.r)),w:3.6}))||F('seek',(o,L)=>({l:Math.max(...L.map(x=>x.x))+1,w:3.4}))||F('shot',(o,L)=>{const n=o.n||1,f=Math.max((n-1)*(o.sp||0),...L.map(x=>Math.abs(x.off||0)*2));return f>.3?{c:f+.2,r:o.r}:{l:o.r,w:(n-1)*(o.par||0)+o.rad*2+.25,st:o.brk?0:1}})||F('nova',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||F('line',(o,L)=>{const f=Math.max(...L.map(x=>Math.abs(x.off||0)*2));return f>.3?{c:f+.25,r:o.r}:{l:o.r,w:o.w*2+.3,st:o.brk?0:1}})||F('hit',(o,L)=>L.length>1||q.length>1?{l:Math.max(...L.map(x=>x.x+x.r),...g('line').map(x=>x.r)),w:o.r*1.7}:{p:o.x,r:o.r})||F('donut',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||F('arc',(o,L)=>({c:Math.min(T2,o.a+2*Math.abs(o.off||0)),r:Math.max(...L.map(x=>x.r))}))||F('hunt',o=>({c:T2,r:o.R}))||F('storm',o=>({c:T2,r:o.R}))||F('self',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||{c:T2,r:1.1}};
 for(const h of HEROES){if(!h.a)throw Error('기술 없음 '+h.id);const fix=(o,r)=>{const m=aim(o.q);if(m.l>9)m.l=9;if(m.m&&!m.d)m.d=r;return m};h.a.aim=h.a.c.map(q=>{const m=aim(q);if(m.m&&!m.d)m.d=4;return m});if(h.a.c2)h.a.aim2=h.a.c2.map(aim);h.s.aim=fix(h.s,h.s.r);h.s2.aim=fix(h.s2,h.s2.r);h.u.aim=fix(h.u,h.u.r);
  const R=m=>m.l||(m.c?m.r:m.m?m.d:m.p+m.r);h.a.r=Math.max(...h.a.aim.map(R));h.a.minr=Math.min(...h.a.aim.map(R));h.a.shot=h.a.c[0].some(a=>a[1]==='shot')?h.a.c[0].find(a=>a[1]==='shot')[2].v:0;h.a.lob=h.a.c[0].some(a=>a[1]==='lob');h.far=h.a.r>=5;h.tk=TK.includes(h.id);h.a.dmg=Math.round(h.a.c.reduce((a,q)=>a+q.reduce((x,p)=>x+(p[2].d||0)*(p[2].n&&p[1]==='shot'&&p[2].par?1:p[2].n||1)*(p[2].ret?2:1)+(p[2].ex2?p[2].ex2.d:0),0),0)/h.a.c.length)}

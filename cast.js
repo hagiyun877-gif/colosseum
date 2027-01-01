@@ -1,7 +1,7 @@
 // kits.js에 적힌 동작을 실제로 움직이는 곳
 import {MOB} from './modes.js';
 import {Q} from './tune.js';
-const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,angD=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d},FX=['slow','stun','kb','pull','bleed','dk','ls','ex','aid','tip','stk','flip','brk'];
+const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,angD=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d},FX=['slow','stun','kb','pull','bleed','dk','ls','ex','aid','tip','stk','flip','brk','net','mark','gather'];
 const PET={boar:{ag:6.5,camp:0,v:3.2,xp:8},wolf:{ag:7,camp:0,v:3.9,xp:6},lion:{ag:7.5,camp:0,v:3.9,xp:8},snake:{ag:6,camp:0,v:1.8,xp:5},foot:{ag:7,v:3.1,xp:4},arch:{ag:7.5,v:2.9,xp:4},skel:{ag:7,v:2.9,xp:4},sarch:{ag:7.5,v:2.7,xp:4},brute:{ag:7,v:2.5,xp:14}};
 export const CAST={
 // ── 기본 공격
