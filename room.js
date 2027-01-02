@@ -1,10 +1,10 @@
 // 친구 방. 방장이 모두의 조작을 모아 한 장씩 나눠 주고, 모두가 같은 셈으로 같은 경기를 본다
 import {clamp,hyp} from './sim.js';
-const VER=8,PRE='battleworld7-',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ST=1/30;let X,$;
+const VER=9,PRE='battleworld7-',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ST=1/30;let X,$;
 const OK=/github\.io$|^localhost$|^127\./.test(location.hostname),APPURL='https://hagiyun877-gif.github.io/colosseum/';
 const lim=m=>m==='duel'?2:m==='boss'?3:6,nick=v=>String(v||'').replace(/[<>&"'`\u0000-\u001f\u200b-\u202e]/g,'').trim().slice(0,8);
 // 한 사람의 조작을 경기에 넣는다. 모든 기기에서 똑같이 불린다
-function feed(s,u,d,cb){if(!u)return;for(const [k,i] of d[2]||[])if(k==='c'&&u.up&&u.up.length)s.choose(u,Math.max(0,Math.min(2,i|0)));if(!u.ok)return;u.mx=d[0]/100;u.my=d[1]/100;const g=d[3];if(g&&u.act&&(u.act.k==='a'||u.act.mv)){const a=u.act;a.an=g[0];if(a.k==='a'){a.dist=clamp(g[1],.6,u.rg);a.px=u.x+Math.fround(0)+cosD(g[0])*a.dist;a.py=u.y+sinD(g[0])*a.dist}}for(const [k,an,ds] of d[2]||[]){if(k==='c')continue;if(k==='m'){s.e({t:'emo',u:u.id,n:an&3});continue}const ok=k==='r'?s.roll(u,an):k==='z'?s.skill(u,an,ds,1):k==='a'?s.attack(u,an,ds):k==='s'?s.skill(u,an,ds):s.ult(u,an,ds);if(cb&&ok)cb(k)}}
+function feed(s,u,d,cb){if(!u)return;for(const [k,i] of d[2]||[])if(k==='c'&&u.up&&u.up.length)s.choose(u,Math.max(0,Math.min(2,i|0)));if(!u.ok)return;u.mx=d[0]/100;u.my=d[1]/100;const g=d[3];if(g&&u.act&&(u.act.k==='a'||u.act.mv)){const a=u.act;a.an=g[0];if(a.k==='a'){a.dist=clamp(g[1],.6,u.rg);a.px=u.x+Math.fround(0)+cosD(g[0])*a.dist;a.py=u.y+sinD(g[0])*a.dist}}for(const [k,an,ds] of d[2]||[]){if(k==='c')continue;if(k==='m'){s.e({t:'emo',u:u.id,n:(an&15)%12});continue}const ok=k==='r'?s.roll(u,an):k==='z'?s.skill(u,an,ds,1):k==='a'?s.attack(u,an,ds):k==='s'?s.skill(u,an,ds):s.ult(u,an,ds);if(cb&&ok)cb(k)}}
 import {DM} from './dm.js';const cosD=DM.cos,sinD=DM.sin;
 const hash=s=>{let h=7;for(const u of s.u)h=(h*31+Math.round(u.x*1e4)+Math.round(u.y*1e4)*7+Math.round(u.hp)*13+s.sd%9973)%2147483647;return h};
 // 경기 한 판의 흐름
