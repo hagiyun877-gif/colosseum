@@ -2,8 +2,10 @@
 import * as T from './three.js';
 import {PB,sq,sp,cy,tor,dome,lat,tube,ext,lit} from './models.js';
 const PI=Math.PI,TAU=PI*2,mx=(x,y,z,ry=0,s=1,sy=s,rx=0,rz=0)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(s,sy,s));
+// 부쉬가 많은 맵에서는 잎 가운데 주름을 빼서 가볍게 그린다
+let LT=0;export const liteB=v=>{LT=v};
 // 잎 한 장: 방향 a, 길이 ln, 벌어짐 o, 너비 w
-const leaf=(b,a,ln,o,w,c,x=0,z=0,k=.22,mt)=>{const P=[],I=[],N=3,sx=Math.sin(a),sz=Math.cos(a);for(let i=0;i<=N;i++){const q=i/N,y=ln*(q-k*q*q*o*2),d=o*q*q*.62+.05*q,W=w*Math.sin(PI*Math.min(1,.22+q*.78))*(i===N?0:1);for(const e of [-1,0,1])P.push(x+sx*d+sz*e*W,y+(e?0:.03),z+sz*d-sx*e*W)}for(let i=0;i<N;i++)for(let e=0;e<2;e++){const u=i*3+e;I.push(u,u+1,u+3,u+1,u+4,u+3,u,u+3,u+1,u+1,u+3,u+4)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();b.add(g,c,null,undefined,mt)};
+const leaf=(b,a,ln,o,w,c,x=0,z=0,k=.22,mt)=>{const P=[],I=[],N=3,sx=Math.sin(a),sz=Math.cos(a);for(let i=0;i<=N;i++){const q=i/N,y=ln*(q-k*q*q*o*2),d=o*q*q*.62+.05*q,W=w*Math.sin(PI*Math.min(1,.22+q*.78))*(i===N?0:1);for(const e of LT?[-1,1]:[-1,0,1])P.push(x+sx*d+sz*e*W,y+(e?0:.03),z+sz*d-sx*e*W)}for(let i=0;i<N;i++)for(let e=0;e<(LT?1:2);e++){const c=LT?2:3,u=i*c+e;I.push(u,u+1,u+c,u+1,u+c+1,u+c,u,u+c,u+1,u+1,u+c,u+c+1)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();b.add(g,c,null,undefined,mt)};
 export const BUSH={
 // 콜로세움: 이삭이 달린 마른 갈대
 sand(b,t){for(let i=0;i<9;i++){const a=i*2.4,r=.07+.1*(i%3)/2;leaf(b,a,.72+.1*(i%3),.3,.035,i%2?'#b8a04a':'#8f9a3e',Math.sin(a)*r,Math.cos(a)*r)}for(let i=0;i<5;i++){const a=i*1.3+.4,x=Math.sin(a)*.14,z=Math.cos(a)*.14,h=.95+.1*(i%3);b.add(cy(.008,.013,h,4),'#a8923e',mx(x,h/2,z,0,1,1,.08*Math.cos(a),-.08*Math.sin(a)));b.add(sp(1,6),i%2?'#e8c86a':'#d8b04a',mx(x+Math.sin(a)*.08,h+.06,z+Math.cos(a)*.08,a,.045,.14,.25))}},

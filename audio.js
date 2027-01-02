@@ -6,7 +6,16 @@ function o(f0,f1,d,v=.3,t='sine',dl=0,out=G){if(!A||out===G&&!on)return;const s=
 function n(f0,f1,d,v=.3,q=1,t='bandpass',dl=0,out=G){if(!A||out===G&&!on)return;const s=A.currentTime+dl,x=A.createBufferSource(),b=A.createBiquadFilter(),g=A.createGain();x.buffer=N;x.loop=true;b.type=t;b.Q.value=q;b.frequency.setValueAtTime(f0,s);b.frequency.exponentialRampToValueAtTime(f1,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);x.connect(b).connect(g).connect(out);x.start(s,Math.random()*.5);x.stop(s+d+.02)}
 const S={
 sw:(v,k)=>n(k==='slam'?500:900,k==='slam'?250:2600,.16,.3*v,1.3),shot:v=>{n(3000,900,.09,.25*v,2);o(320,120,.08,.16*v,'triangle')},lob:v=>n(500,1400,.22,.22*v),
-hit:(v,b)=>{o(b?190:240,50,.13,.55*v,'triangle');n(1800,400,.08,.45*v,.8);if(b)o(95,38,.2,.6*v)},hurt:v=>{o(160,60,.16,.5*v,'square');n(700,200,.1,.3*v)},
+hit:(v,b)=>{o(b?190:240,50,.13,.55*v,'triangle');n(1800,400,.08,.45*v,.8);if(b)o(95,38,.2,.6*v)},// 무기마다 다른 타격음: 가벼운 날, 날, 무거운 날, 둔기, 찌르기, 주먹, 채찍, 기운
+hl:(v,b)=>{n(5600,2800,.05,.34*v,1.4);o(560,230,.05,.15*v,'triangle');if(b)o(140,50,.14,.45*v)},
+hm:(v,b)=>{o(b?190:230,55,.12,.5*v,'triangle');n(3600,800,.09,.42*v,.9);if(b)o(95,38,.2,.6*v)},
+hh:(v,b)=>{o(150,34,.26,.8*v);n(2400,220,.17,.55*v,.7);n(6400,2400,.1,.16*v,2);if(b)o(70,28,.3,.6*v)},
+hb:(v,b)=>{o(112,28,.32,v);n(560,80,.22,.7*v,.6,'lowpass');n(1900,500,.05,.3*v,.8);if(b)o(58,24,.4,.6*v)},
+hp:(v,b)=>{n(4300,1300,.06,.4*v,1.8);o(320,90,.09,.42*v,'triangle');if(b)o(95,38,.2,.55*v)},
+hf:(v,b)=>{o(215,70,.09,.62*v,'triangle');n(950,240,.06,.42*v,.8);if(b)o(95,38,.18,.6*v)},
+hs:(v,b)=>{n(7400,1700,.05,.55*v,1.1);o(720,150,.06,.16*v,'square');if(b)o(95,38,.2,.55*v)},
+he:(v,b)=>{o(900,170,.13,.2*v,'sawtooth');n(2300,320,.12,.34*v,1);o(180,60,.12,.35*v);if(b)o(80,34,.24,.55*v)},
+hurt:v=>{o(160,60,.16,.5*v,'square');n(700,200,.1,.3*v)},
 boom:v=>{o(120,28,.55,.9*v);n(900,80,.6,.7*v,.6,'lowpass')},brk:v=>{n(1400,200,.25,.45*v,.7);o(130,50,.16,.3*v,'square')},box:v=>{n(1800,300,.25,.4*v);[660,880,1320].forEach((f,i)=>o(f,f,.16,.14*v,'triangle',i*.05))},
 get:v=>{o(780,1170,.1,.22*v,'triangle');o(1170,1560,.14,.2*v,'triangle',.07)},heal:v=>o(520,780,.18,.07*v),die:v=>{o(320,50,.5,.45*v,'sawtooth');n(600,90,.45,.4*v,.6,'lowpass')},kill:()=>[523,784,1046].forEach((f,i)=>o(f,f,.2,.2,'triangle',i*.07)),
 sk:v=>{n(600,2400,.28,.25*v);o(260,620,.22,.16*v,'triangle')},ult:v=>{o(70,210,.35,.6*v,'sawtooth');n(300,3200,.45,.4*v,.8);[392,587,784].forEach((f,i)=>o(f,f,.4,.14*v,'triangle',.05+i*.05))},rdy:()=>[587,880,1174].forEach((f,i)=>o(f,f,.2,.15,'triangle',i*.06)),

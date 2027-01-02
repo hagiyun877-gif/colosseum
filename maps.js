@@ -254,9 +254,19 @@ bb......x...........bb
 ..........cc..#.....bb
 bb..bb........##....bb`}];
 const rows=r=>r.trim().split('\n');
-function team(m){const R=rows(m.r),H=21,W=33,g=[];for(let y=0;y<H;y++){g.push([]);for(let x=0;x<W;x++){let c;if(x<16)c=R[y][x];else if(x===16)c=R[Math.min(y,H-1-y)][16];else c=R[H-1-y][W-1-x];g[y].push(c||'.')}}return {...m,g,W,H}}
+// 부쉬가 많은 경기장은 떨어진 덤불을 두 칸 너비 길로 이어, 숨어서 계속 움직일 수 있게 한다
+const LK={'신전의 숲':[6,.3],'경기장 중앙':[5,.27],'콜로세움':[6,.25],'바닷가 유적':[6,.25],'겨울 국경':[6,.24],'정글 신전':[7,.3],'유령 묘지':[6,.24]};
+const link=(R,mx,cap)=>{const g=R.map(r=>[...r]),H=g.length,W=g[0].length,D4=[[1,0],[0,1],[-1,0],[0,-1]],at=(x,y)=>x>=0&&y>=0&&x<W&&y<H?g[y][x]:null,cnt=()=>g.flat().filter(c=>c==='b').length;
+ for(let it=0;it<60&&cnt()<W*H*cap;it++){const id=g.map(r=>r.map(()=>0));let n=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(g[y][x]==='b'&&!id[y][x]){n++;const S=[[x,y]];id[y][x]=n;while(S.length){const [a,b]=S.pop();for(const [i,j] of D4)if(at(a+i,b+j)==='b'&&!id[b+j][a+i]){id[b+j][a+i]=n;S.push([a+i,b+j])}}}
+  if(n<2)break;let best=null;for(let k=1;k<=n;k++){const P=g.map(r=>r.map(()=>null)),Q=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(id[y][x]===k){P[y][x]=[x,y,0];Q.push([x,y,0])}let f=null;while(Q.length&&!f){const [x,y,d]=Q.shift();if(d>mx)break;for(const [i,j] of D4){const X=x+i,Y=y+j,c=at(X,Y);if(c===null||P[Y][X])continue;if(c==='b'&&id[Y][X]!==k){f=[x,y,d];break}if(c!=='.')continue;P[Y][X]=[x,y,d+1];Q.push([X,Y,d+1])}}if(f&&f[2]>0&&(!best||f[2]<best.d)){const L=[];let [x,y]=f;while(P[y][x]&&id[y][x]!==k){L.push([x,y]);[x,y]=P[y][x]}best={d:f[2],L}}}
+  if(!best)break;for(const [x,y] of best.L){g[y][x]='b';for(const [i,j] of x%2?[[1,0],[0,1]]:[[0,1],[1,0]])if(at(x+i,y+j)==='.'){g[y+j][x+i]='b';break}}}
+ return g.map(r=>r.join(''))};
+// 거울처럼 펼친 뒤 가운데에 남은 한 칸 틈도 메운다
+const gap1=(g,m)=>{if(!LK[m.n])return g;const A=[];for(let y=1;y<g.length-1;y++)for(let x=1;x<g[0].length-1;x++)if(g[y][x]==='.'&&(g[0].length>40||Math.min(y,g.length-1-y)%4<2)&&(g[y][x-1]==='b'&&g[y][x+1]==='b'||g[y-1][x]==='b'&&g[y+1][x]==='b'))A.push([x,y]);for(const [x,y] of A)g[y][x]='b';return g};
+const rowsL=m=>{const R=rows(m.r),k=LK[m.n];return k?link(R,...k):R};
+function team(m){const R=rowsL(m),H=21,W=33,g=[];for(let y=0;y<H;y++){g.push([]);for(let x=0;x<W;x++){let c;if(x<16)c=R[y][x];else if(x===16)c=R[Math.min(y,H-1-y)][16];else c=R[H-1-y][W-1-x];g[y].push(c||'.')}}return {...m,g:gap1(g,m),W,H}}
 // 자동 대전으로 세 크기(43, 51, 59)를 비교해 51칸으로 정했다. 바깥 네 줄은 안쪽 무늬를 이어 붙인다
-export function quad(m,P=4){const R=rows(m.r),n=22+P,N=n*2-1,f=(x,y)=>{const a=x-P,b=y-P;if(a>=0&&b>=0)return R[b][a]||'.';const c=R[(x+9)%20+1][(y+7)%20+1];return c==='s'||c==='x'?'.':c},g=[];for(let y=0;y<N;y++){g.push([]);for(let x=0;x<N;x++)g[y].push(f(Math.min(x,N-1-x),Math.min(y,N-1-y)))}return {...m,g,W:N,H:N}}
+export function quad(m,P=4){const R=rowsL(m),n=22+P,N=n*2-1,f=(x,y)=>{const a=x-P,b=y-P;if(a>=0&&b>=0)return R[b][a]||'.';const c=R[(x+9)%20+1][(y+7)%20+1];return c==='s'||c==='x'?'.':c},g=[];for(let y=0;y<N;y++){g.push([]);for(let x=0;x<N;x++)g[y].push(f(Math.min(x,N-1-x),Math.min(y,N-1-y)))}return {...m,g:gap1(g,m),W:N,H:N}}
 import {laneMap} from './modes.js';
 export const LANE=laneMap();
 // 같은 길을 다른 세상으로도 꾸민다
