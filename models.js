@@ -50,7 +50,7 @@ float g=ns3(vP*95.)*.55+ns3(vP*38.)*.45;outgoingLight*=.84+.3*g;outgoingLight+=d
 #endif
 outgoingLight+=(diffuseColor.rgb*.9+.06)*(pow(nh,13.)*.34+pow(nh,40.)*.12);}
 else if(vMt>7.5){ // 갑옷 틈을 따라 천천히 흐르는 빛
-float ph=(vMt-8.)/.9,w=.5+.5*sin(6.2832*(ph*1.35-tm*.26)),g=gp<0.?0.:exp(-pow((ph-gp)*6.,2.));outgoingLight=diffuseColor.rgb*((.62+.95*w*w)*pw+g*1.6)+vec3(1.)*(w*w*.2*pw+g*.55);}
+float ph=(vMt-8.)/.9,w=.5+.5*sin(6.2832*(ph*1.35-tm*.26)),g=gp<0.?0.:exp(-pow((ph-gp)*6.,2.));outgoingLight=diffuseColor.rgb*((.62+.95*w*w)*pw+g*1.6)+(diffuseColor.rgb*.8+.2)*(w*w*.24*pw+g*.55);}
 else{
 #ifdef HQ
 float wf=smoothstep(.016,.005,fw);outgoingLight*=1.+wf*(.055*sin(wp.x*255.)*sin(wp.y*255.)+.05*(ns3(vP*26.)-.5));

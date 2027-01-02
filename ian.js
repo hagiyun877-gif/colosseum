@@ -32,6 +32,8 @@ const mr=q=>q<0?M(0,0,0,0,0,0,-1,1,1):M();
 export const KP3=[[-.335,.405,.17],[.335,.405,.17],[0,-.035,.292]];
 // 작은 동력원 하나: 육각 테 안에 빛나는 알
 export const coreB=(b,S,m,s=1)=>{const A=(g,c,x,t)=>b.add(g,c,m.clone().multiply(x),undefined,t),k=M(0,0,0,PI/2,0,0,s);A(ck('co',()=>hex([[-.02,.066,.066],[.012,.06,.06],[.02,.046,.046]],6,.006)),S.d,k,7);A(ck('co2',()=>hex([[.0,.036,.036],[.026,.036,.036],[.036,.022,.022]],6,.004)),S.l,k,6);A(sp(.016*s,8),S.h,M(0,0,.032*s),6)};
+// 다른 괴수도 같은 도구로 만든다
+export const KIT={bev,pan,loft,hex,box,wire,ck,LO};
 // 가슴의 세 점을 잇는 선. 몸에서 살짝 떠 있다
 const tri3=()=>{const [L,R,W]=KP3,a=mid(L,R,10).map((p,i)=>{const q=i/10,k=Math.sin(q*PI);return [p[0],p[1]-.012*k,p[2]+.095*Math.pow(k,.7)]}),s=X=>mid(X,W,9).map((p,i)=>{const q=i/9,k=Math.sin(q*PI);return [p[0]*(1+.02*k),p[1],p[2]+.058*Math.pow(k,.8)]});return [a,s(L),s(R)]};
 export const IAN={

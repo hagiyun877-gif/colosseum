@@ -1,6 +1,6 @@
 // 친구 방. 방장이 모두의 조작을 모아 한 장씩 나눠 주고, 모두가 같은 셈으로 같은 경기를 본다
 import {clamp,hyp} from './sim.js';
-const VER=12,PRE='battleworld7-',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ST=1/30;let X,$;
+const VER=13,PRE='battleworld7-',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ST=1/30;let X,$;
 const OK=/github\.io$|^localhost$|^127\./.test(location.hostname),APPURL='https://hagiyun877-gif.github.io/colosseum/';
 const lim=m=>m==='duel'?2:m==='boss'?3:6,nick=v=>String(v||'').replace(/[<>&"'`\u0000-\u001f\u200b-\u202e]/g,'').trim().slice(0,8);
 // 한 사람의 조작을 경기에 넣는다. 모든 기기에서 똑같이 불린다
