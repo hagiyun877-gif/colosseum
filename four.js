@@ -1,4 +1,5 @@
 // 신화와 전설의 네 영웅 규칙. 라이진: 쌓이는 전기, 던진 망치, 천둥 에너지, 하늘에서 떨어지기
+import {DM as Math} from './dm.js';
 import {SIX} from './six.js';
 import {CAST} from './cast.js';
 const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -24,7 +25,7 @@ iwv(u,A,o){if(u.heat===3)this.fireP(u,u.x+Math.cos(A.an)*.9,u.y+Math.sin(A.an)*.
 o_ichop(u,p,A,o){const q=u.rk||1,x=u.x+Math.cos(A.an)*p.x*q,y=u.y+Math.sin(A.an)*p.x*q;this.e({t:'ichop',x,y,r:p.r,u:u.id,n:u.heat||0});this.area(u,x,y,p.r,this.dv(u,p,o),this.ef(u,p,o));this.iwv(u,A,o)},
 o_vent(u,p,A,o){const n=u.heat||0,r=2+.65*n;this.e({t:'vent',x:u.x,y:u.y,r,u:u.id,n});this.area(u,u.x,u.y,r,this.dv(u,{d:500+430*n},o),{src:'s',vent:1,el:'fire',kb:.5+.35*n,brk:n>1});this.hot(u,0)},
 o_ilash(u,p,A,o){const S=new Set(),c=Math.cos(A.an),s=Math.sin(A.an),X=u.x,Y=u.y;u.rvT=this.t+5;this.e({t:'ilash',u:u.id,x:X,y:Y,an:A.an});for(let i=0;i<8;i++)this.q.push({t:.16+i*.055,f:()=>{if(this.over)return;const x=X+c*(1+i*.95),y=Y+s*(1+i*.95);this.e({t:'ipl',x,y,i,u:u.id});this.area(u,x,y,1.1,this.dv(u,p,o),{src:'u',el:'fire',brk:1,seen:S,stun:.3})}})},
-die(u,a){if(u.hid==='ignis'&&u.rvT>this.t&&!u.mob){u.rvT=0;u.hp=Math.round(u.m*.3);u.inv=1.3;u.st={};u.act=null;this.e({t:'rviv',x:u.x,y:u.y,u:u.id});return}if(u.run)u.run=null;return O.die.call(this,u,a)},
+die(u,a){if(u.rvT>this.t&&!u.mob){u.rvT=0;u.hp=Math.round(u.m*.3);u.inv=1.3;u.st={};u.act=null;this.e({t:'rviv',x:u.x,y:u.y,u:u.id});return}if(u.run)u.run=null;return O.die.call(this,u,a)},
 // ── 소우겐: 칼집과 발도
 iaiS(u,v){if(!!u.iai===!!v)return;u.iai=v?1:0;const r=v?4.2:2.5;u.rg=r;u.r0=r;this.e({t:'iai',u:u.id,x:u.x,y:u.y,on:u.iai})},
 o_slide(u,p,A,o){u.inv=Math.max(u.inv||0,.16);this.o_dash(u,{l:p.l,T:p.T,soft:1},A,o);u.ang=A.an;if(!u.shp)this.iaiS(u,1)},

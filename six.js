@@ -1,4 +1,5 @@
 // 새 영웅 여섯의 규칙: 그물, 돌벽, 박자와 이어짐, 분신, 전차의 기세, 빛과 어둠. 그리고 모두에게 적용되는 빙결 게이지
+import {DM as Math} from './dm.js';
 import {CAST} from './cast.js';
 import {FEAT} from './feats.js';
 import {MOB} from './modes.js';

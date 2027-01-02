@@ -1,4 +1,4 @@
-// 영웅 64명: 이름, 무기, 기본 공격, 기술, 필살기. 한 명씩 따로 만들었다
+// 영웅 67명: 이름, 무기, 기본 공격, 기술, 필살기. 한 명씩 따로 만들었다
 import {HEROES,H} from './data.js';
 // [시각, 동작, 값]. d 피해, r 거리나 반지름, a 부채꼴 각도, w 폭. 효과: slow 느림, stun 기절, kb 밀기, pull 당기기, bleed 지속 피해(dk 종류), ls 흡혈, ex 약한 적 추가, vul 약화
 const K=(id,n,t,era,wn,a,s,u)=>{const h=H[id];h.n=n;h.t=t;h.era=era;h.wn=wn;h.a=a;Object.assign(h.s,s);Object.assign(h.u,u)};
@@ -278,6 +278,18 @@ K('maxim','막시무스','두 얼굴의 배우','붉은 만','무대 장검',
 {an:'arc',re:1.5,tip:'웃는 가면이면 빠르게 세 번 찌르고, 우는 가면이면 넓게 베어 느리게 만든다',c:[[[.05,'line',{r:2.9,w:.42,d:420}],[.15,'line',{r:2.9,w:.42,d:420,off:.12}],[.25,'line',{r:2.9,w:.42,d:420,off:-.12}]]],alt:[[[.15,'arc',{r:3,a:2.8,d:1150,slow:1.1}]]],alt2:[[[.04,'line',{r:2.9,w:.42,d:420}],[.12,'line',{r:2.9,w:.42,d:420,off:.12}],[.2,'line',{r:2.9,w:.42,d:420,off:-.12}],[.32,'arc',{r:3,a:2.8,d:1150,slow:1.1}]]]},
 {n:'가면 바꾸기',d:'가면을 바꾸며 둘레의 적을 밀어낸다',k:'stance',v:null,r:2.3,cd:5,q:[[.06,'msw',{r:2.3,d:400,aim:{c:T2,r:2.3}}]]},
 {n:'마지막 공연',d:'6초 동안 두 가면의 힘을 함께 쓰고, 끝날 때 인사하며 둘레를 친다',k:'buff',v:null,c:'#ffe08a',fin:'none',r:3,q:[[.15,'both',{T:6,d:1400,aim:{c:T2,r:3}}]]});
+K('loki','로키','천 번 변하는 자','북유럽 신화','한 쌍의 거짓 단검',
+{an:'thrust',re:1.25,tip:'단검 두 자루를 던진다. 등 뒤를 맞히면 더 아프다',c:[[[.07,'shot',{n:2,par:.34,v:14.5,r:5,d:520,rad:.2,k:'wpn'}]]]},
+{n:'파리 변신',d:'1.2초 동안 파리가 되어 맞지 않고 빠르게 난다. 공격은 못 한다',k:'buff',v:null,r:3,cd:9,q:[[0,'wfly',{T:1.2,aim:{c:T2,r:1}}]]},
+{n:'훔친 이야기',d:'가까운 적 영웅으로 변해 그 영웅의 필살기를 바로 쓴다',k:'stance',v:null,c:'#a8ff6a',fin:'none',r:7,q:[[.1,'wfly',{T:.1,aim:{c:T2,r:7}}]]});
+K('ian','이안','중력을 거스르는 조종사','아르케온 공화국','쌍둥이 중력포',
+{an:'cast',re:1.0,tip:'어깨 위의 포 두 개가 번갈아 쏜다. 맞은 적은 조금 밀려난다',c:[[[.06,'gsh',{v:15,r:7,d:560,rad:.24,kb:.35,aim:{l:7.2,w:.8,st:1}}]]],mc:[[[.05,'shot',{n:1,sp:0,v:17,r:7.2,d:175,rad:.18,k:'spark',c:'#e8ffa0'}],[.13,'shot',{off:.07,v:17,r:7.2,d:175,rad:.18,k:'spark',c:'#e8ffa0'}],[.21,'shot',{off:-.07,v:17,r:7.2,d:175,rad:.18,k:'spark',c:'#e8ffa0'}],[.29,'shot',{off:.04,v:17,r:7.2,d:175,rad:.18,k:'spark',c:'#e8ffa0'}],[.37,'shot',{off:-.04,v:17,r:7.2,d:175,rad:.18,k:'spark',c:'#e8ffa0'}]]]},
+{n:'호위 드론',d:'드론 두 대가 6초 동안 적을 쏘고, 부쉬에 숨은 적도 찾아낸다',k:'buff',v:null,r:6,cd:11,q:[[0,'drone',{T:6,d:150,aim:{c:T2,r:6.6}}]]},
+{n:'메카 백야',d:'하늘에서 떨어진 메카에 10초 동안 탄다. 회전포로 쏘고, 잡아 던지고, 뛰어올라 벽을 부순다',k:'quake',v:null,c:'#d8ff7a',fin:'none',r:6,q:[[.1,'mecha',{T:10,hp:4500,aim:{c:T2,r:2.3}}]]});
+K('argos','아르고스','심해에서 돌아온 자','고대 그리스','눈 뜬 방패',
+{an:'arc',re:.4,tip:'방패를 던진다. 적이나 벽에 맞으면 돌아온다. 그동안은 주먹으로 싸운다',c:[[[.11,'shd',{l:5.6,d:1300,aim:{l:6.1,w:.9,st:1}}]]],alt:[[[.06,'arc',{r:1.9,a:1.5,d:800}]],[[.06,'arc',{r:1.9,a:1.5,d:800}]]]},
+{n:'뜬 눈',d:'방패의 눈이 떠져 앞쪽 적이 굳는다. 날아오는 것도 막는다',k:'stance',v:null,r:4,cd:9,q:[[.12,'eye',{T:1,r:4,a:1.7,d:200,aim:{c:1.7,r:4}}]]},
+{n:'깊은 바다의 눈',d:'물살이 둘레의 적을 끌어모은 뒤, 방패로 내리쳐 모두 날려 버린다',k:'quake',v:null,c:'#3ae0d0',fin:'none',r:5.6,q:[[.08,'deep',{T:1.25,r:5.6,d:2000,aim:{c:T2,r:5.6}}]]});
 // ── 두 번째 기술 (영웅 레벨 3부터)
 const K2=(id,n,d,k,v,r,cd,q,x)=>{H[id].s2={n,d,k,v,r,cd,q,...x}};
 K2('gladius0','방패 던지기','방패를 던져 적 사이로 튕긴다','proj',null,6,9,[[.1,'shot',{v:12,r:6,d:520,rad:.45,k:'shield',bo:2,stun:.25}]]);
@@ -344,9 +356,12 @@ K2('raijin','천둥 충격파','2초 동안 천둥을 모은다. 다음에 맞�
 K2('ignis','모든 열','모은 열을 한꺼번에 터뜨린다. 뜨거울수록 넓고 아프다','quake','fire',3.95,10,[[.1,'vent',{aim:{c:T2,r:3.3}}]]);
 K2('sogen','칼집 던지기','맞은 적이 기절한다. 떨어진 칼집을 주우면 바로 칼을 넣는다','proj',null,6,9,[[.07,'sheath',{l:5.6,d:400,aim:{l:6,w:.7,st:1}}]]);
 K2('maxim','가면의 재주','웃는 가면이면 적의 등 뒤로 뛰어들고, 우는 가면이면 공격을 막고 체력을 채운다','leap',null,5.5,9,[[.03,'mz',{aim:{d:5.5,r:1.2,m:1}}]]);
+K2('loki','암말 질주','암말로 변해 달리며 적을 걷어찬다','dash',null,5,10,[[.02,'mare',{l:5,T:.42,d:700,aim:{l:5.4,w:1.1,st:1}}]]);
+K2('ian','무중력','고른 자리의 적을 1초 동안 띄웠다가 떨어뜨린다','proj',null,6.5,9,[[.08,'lift',{r:1.8,w:.22,d:750,aim:{d:6.5,r:1.8,m:1}}]]);
+K2('argos','심해의 도약','뛰어올라 내려찍는다. 벽과 상자도 부서진다','leap',null,5,10,[[.05,'leap',{l:5,T:.5,h:2.3,r:2,d:900,brk:1,aim:{d:5,r:2,m:1}}]]);
 // 가까이서만 싸우는 튼튼한 영웅: 맞을 때마다 필살기가 아주 조금 찬다
 const TK='gladius0 sica0 great0 great1 great2 axe0 axe1 axe2 hammer0 hammer1 cestus0 cestus2 flail0 daxe2'.split(' ');
 // 겨냥 모양은 첫 동작에서 저절로 나온다
 const aim=q=>{const x6=q.find(a=>a[2].aim);if(x6)return {...x6[2].aim};const g=k=>q.filter(a=>a[1]===k).map(a=>a[2]),F=(k,f)=>{const L=g(k);return L.length?f(L[0],L):null};return F('at',o=>({d:o.max,r:o.r,m:1}))||F('lob',o=>({d:o.max,r:o.r+(o.n>1?o.sp:0),m:1}))||F('leap',o=>o.back?null:({d:o.l,r:o.r,m:1}))||F('trap',o=>({r:o.r1,m:1}))||F('zone',o=>o.at?{r:o.r,m:1}:o.fol?{c:T2,r:o.r}:o.x?{l:o.x+(o.mv||0)*o.T+o.r*(o.mv?0:1),w:o.r*2}:null)||F('dash',(o,L)=>L.every(x=>x.soft)||o.back?null:{l:L.reduce((a,x)=>a+x.l,0)+.5,w:1.7,st:o.brk?0:1})||F('fan',(o,L)=>({c:Math.max(...L.map(x=>(x.n-1)*x.sp))+.45,r:Math.max(...L.map(x=>x.x+x.r))}))||F('pos',(o,L)=>({l:Math.max(...L.map(x=>x.x+x.r)),w:3.6}))||F('seek',(o,L)=>({l:Math.max(...L.map(x=>x.x))+1,w:3.4}))||F('shot',(o,L)=>{const n=o.n||1,f=Math.max((n-1)*(o.sp||0),...L.map(x=>Math.abs(x.off||0)*2));return f>.3?{c:f+.2,r:o.r}:{l:o.r,w:(n-1)*(o.par||0)+o.rad*2+.25,st:o.brk?0:1}})||F('nova',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||F('line',(o,L)=>{const f=Math.max(...L.map(x=>Math.abs(x.off||0)*2));return f>.3?{c:f+.25,r:o.r}:{l:o.r,w:o.w*2+.3,st:o.brk?0:1}})||F('hit',(o,L)=>L.length>1||q.length>1?{l:Math.max(...L.map(x=>x.x+x.r),...g('line').map(x=>x.r)),w:o.r*1.7}:{p:o.x,r:o.r})||F('donut',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||F('arc',(o,L)=>({c:Math.min(T2,o.a+2*Math.abs(o.off||0)),r:Math.max(...L.map(x=>x.r))}))||F('hunt',o=>({c:T2,r:o.R}))||F('storm',o=>({c:T2,r:o.R}))||F('self',(o,L)=>({c:T2,r:Math.max(...L.map(x=>x.r))}))||{c:T2,r:1.1}};
 for(const h of HEROES){if(!h.a)throw Error('기술 없음 '+h.id);const fix=(o,r)=>{const m=aim(o.q);if(m.l>9)m.l=9;if(m.m&&!m.d)m.d=r;return m};h.a.aim=h.a.c.map(q=>{const m=aim(q);if(m.m&&!m.d)m.d=4;return m});if(h.a.c2)h.a.aim2=h.a.c2.map(aim);h.s.aim=fix(h.s,h.s.r);h.s2.aim=fix(h.s2,h.s2.r);h.u.aim=fix(h.u,h.u.r);
- const R=m=>m.l||(m.c?m.r:m.m?m.d:m.p+m.r);h.a.r=Math.max(...h.a.aim.map(R));h.a.minr=Math.min(...h.a.aim.map(R));h.a.shot=h.a.c[0].some(a=>a[1]==='shot')?h.a.c[0].find(a=>a[1]==='shot')[2].v:0;h.a.lob=h.a.c[0].some(a=>a[1]==='lob');h.far=h.a.r>=5;h.tk=TK.includes(h.id);h.a.dmg=Math.round(h.a.c.reduce((a,q)=>a+q.reduce((x,p)=>x+(p[2].d||0)*(p[2].n&&p[1]==='shot'&&p[2].par?1:p[2].n||1)*(p[2].ret?2:1)+(p[2].ex2?p[2].ex2.d:0),0),0)/h.a.c.length)}
+ const R=m=>m.l||(m.c?m.r:m.m?m.d:m.p+m.r);h.a.r=Math.max(...h.a.aim.map(R));h.a.minr=Math.min(...h.a.aim.map(R));h.a.shot=h.a.c[0].some(a=>a[1]==='shot'||a[1]==='gsh')?h.a.c[0].find(a=>a[1]==='shot'||a[1]==='gsh')[2].v:0;h.a.lob=h.a.c[0].some(a=>a[1]==='lob');h.far=h.a.r>=5;h.tk=TK.includes(h.id);h.a.dmg=Math.round(h.a.c.reduce((a,q)=>a+q.reduce((x,p)=>x+(p[2].d||0)*(p[2].n&&p[1]==='shot'&&p[2].par?1:p[2].n||1)*(p[2].ret?2:1)+(p[2].ex2?p[2].ex2.d:0),0),0)/h.a.c.length)}

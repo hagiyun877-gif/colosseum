@@ -1,4 +1,5 @@
 // 이 게임만의 열 가지: 구르기, 쳐내기, 환호, 이변, 제단, 등 뒤 공격, 벽에 부딪치기, 원소 반응, 복수, 일으키기
+import {DM as Math} from './dm.js';
 import {MOB} from './modes.js';
 const TAU=Math.PI*2,hyp=Math.hypot,clamp=(v,a,b)=>v<a?a:v>b?b:v,angD=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
 export const BLESS={fire:['불의 축복','#ff8a1f'],wind:['바람의 축복','#a8ece0'],ice:['얼음의 축복','#7fd4ff'],holy:['빛의 축복','#ffd24a']};
