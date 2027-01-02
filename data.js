@@ -1,4 +1,4 @@
-// 영웅 60명의 겉모습과 능력치. 이름과 기술은 kits.js에 있다
+// 영웅 61명의 겉모습과 능력치. 이름과 기술은 kits.js에 있다
 export const HEROES=[
 {"id":"gladius0","w":"gladius","look":{"skin":1,"hs":1,"hc":"#3a2415","bd":0,"bw":1.06,"cl":"#a3231b","pt":0,"helm":3,"body":4,"cape":"#8a1a1a"},"sg":{"c":"#ffd98a","md":{"ctr":0.2,"gst":0.2}},"s":{},"u":{},"g":{"c":"#ffd98a"},"b":{"vit":4,"tec":2}},
 {"id":"gladius1","w":"gladius","look":{"skin":1,"hs":1,"hc":"#6a5a4a","bd":0,"bw":0.98,"cl":"#8a1a2a","pt":0,"ac":"laurel","body":4,"cape":"#8a1230"},"sg":{"c":"#ffe14a","md":{"us":15,"ug":0.1}},"s":{},"u":{},"g":{"c":"#ffb52e"},"b":{"agi":3,"wil":3}},
@@ -59,5 +59,6 @@ export const HEROES=[
 {"id":"drum0","w":"dual","x6":1,"look":{"skin":3,"hs":5,"hc":"#1a1210","bd":0,"bw":0.96,"cl":"#e0702a","pt":0,"fem":1,"gx":"plume:#ff8a3a","body":3,"cape":"#c8481e","ct":"#e0702a","pn":"#4a2a5a","lam":"#ffd04a","sash":"#4ab0a0"},"sg":{"c":"#ffb04a","md":{"rgn":0.002}},"s":{},"u":{},"g":{"c":"#ffd08a"},"b":{"vit":4,"wil":2}},
 {"id":"fan0","w":"dual","x6":1,"look":{"skin":0,"hs":4,"hc":"#4a2a6a","bd":0,"bw":0.88,"cl":"#7a4ab0","pt":0,"fem":1,"gx":"mir:#b88af0","cape":"#3a2460","robe":"#6a48a8","body":0},"sg":{"c":"#d8b0ff","md":{"crit":0.05}},"s":{},"u":{},"g":{"c":"#e8d0ff"},"b":{"agi":4,"tec":2}},
 {"id":"car0","w":"pilum","x6":1,"look":{"skin":1,"hs":3,"hc":"#17100c","bd":4,"bw":1.1,"cl":"#2a7ab0","pt":0,"gx":"scy:#2a6aa0","body":2,"cape":"#c8862a","ct":"#2a7ab0","pn":"#5a3a24","lam":"#d8a040","sash":"#ffd07a"},"sg":{"c":"#ffc05a","md":{"as":0.04}},"s":{},"u":{},"g":{"c":"#ffd88a"},"b":{"agi":3,"vit":3}},
-{"id":"judge0","w":"whip","x6":1,"look":{"skin":1,"hs":1,"hc":"#f4f0e8","bd":0,"bw":1.02,"cl":"#f0e8d0","pt":0,"gx":"jud:#f2c84e","cape":"#2a2440","robe":"#f4eeda","body":0},"sg":{"c":"#ffe9a0","md":{"ug":0.08}},"s":{},"u":{},"g":{"c":"#fff4c8"},"b":{"wil":4,"vit":2}}];
+{"id":"judge0","w":"whip","x6":1,"look":{"skin":1,"hs":1,"hc":"#f4f0e8","bd":0,"bw":1.02,"cl":"#f0e8d0","pt":0,"gx":"jud:#f2c84e","cape":"#2a2440","robe":"#f4eeda","body":0},"sg":{"c":"#ffe9a0","md":{"ug":0.08}},"s":{},"u":{},"g":{"c":"#fff4c8"},"b":{"wil":4,"vit":2}},
+{"id":"raijin","w":"hammer","x6":1,"bs":{"hp":4300,"sp":3.2,"ug":.3},"look":{"skin":0,"hs":1,"hc":"#dfe6ee","bd":0,"bw":1.34,"sc":1.09,"cl":"#3a4a6a","pt":0,"gx":"storm:#8fd0ff","body":4,"cape":"#6a6660","hem":"#a5a19a","ct":"#34405a","pn":"#3a3a46","lt":"#8fa4b8"},"sg":{"c":"#8fd0ff","md":{"ug":0.08}},"s":{},"u":{},"g":{"c":"#bfe6ff"},"b":{"vit":2,"wil":2}}];
 export const H=Object.fromEntries(HEROES.map(h=>[h.id,h]));

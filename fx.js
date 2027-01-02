@@ -3,7 +3,7 @@ import * as T from './three.js';
 import {PB,sq,sp,cy,tor,toon,OUT,ext,weaponGeo,whipGeo,lit} from './models.js';
 const PI=Math.PI,TAU=PI*2,R=(a,b)=>a+Math.random()*(b-a),C=c=>new T.Color(c),eo=q=>1-Math.pow(1-Math.min(1,Math.max(0,q)),3);
 const M=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz)),new T.Vector3(sx,sy,sz));
-export const EC={fire:['#ff8a1f','#ffe28a'],bolt:['#6ab8ff','#ffffff'],ice:['#7fd4ff','#f0fcff'],shadow:['#8a5cff','#2a1244'],sand:['#e0a850','#fff0c0'],petal:['#ff86b8','#ffe4f0'],blood:['#e8303a','#ffb0a0'],holy:['#ffd24a','#fffbe0'],wind:['#a8ece0','#ffffff'],venom:['#8ae04a','#eaffc0'],water:['#3ab4f0','#e0faff']};
+export const EC={fire:['#ff8a1f','#ffe28a'],bolt:['#6ab8ff','#ffffff'],ice:['#7fd4ff','#f0fcff'],shadow:['#8a5cff','#2a1244'],sand:['#e0a850','#fff0c0'],petal:['#ff86b8','#ffe4f0'],blood:['#e8303a','#ffb0a0'],holy:['#ffd24a','#fffbe0'],wind:['#a8ece0','#ffffff'],venom:['#8ae04a','#eaffc0'],water:['#3ab4f0','#e0faff'],volt:['#9fdcff','#ffffff']};
 const tex=f=>{const c=document.createElement('canvas');c.width=c.height=128;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
 const AV='varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const ARC=`varying vec2 v;uniform float q,al;uniform vec3 c,w;void main(){float h=q*1.35,t=h-v.x;if(t<0.||t>.75)discard;float e=sin(3.1416*clamp(v.y,0.,1.)),f=pow(1.-t/.75,1.5);float edge=smoothstep(.3+t*.7,.95,v.y);float b=step(.52+t*.5,v.y)*step(v.y,.985);vec3 o=mix(c,w,step(.8+t*.22,v.y));gl_FragColor=vec4(o,max(b*.95,edge*.4)*f*al);

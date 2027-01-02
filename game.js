@@ -11,6 +11,7 @@ import {Mobs,flagGeo,ballGeo,goalGeo,rockGeo} from './beasts.js';
 import {UPS} from './modes.js';
 import {VIEW} from './view2.js';
 import {VIEW3} from './view3.js';
+import {VIEW4} from './view4.js';
 const PI=Math.PI,$=q=>document.querySelector(q),col={me:'#7ae04a',al:'#4ab4ff',en:'#ff5148'};
 export const disposeTree=g=>g.traverse(o=>{if(o.geometry)o.geometry.dispose();const m=o.material;if(m){if(m.map)m.map.dispose();m.dispose()}});
 export class Game{
@@ -36,7 +37,7 @@ float o=smoothstep(.0,-.03,s)*(.17+.2*f);if(q<1.)o+=step(f,q)*step(s,0.)*.3;o=ma
 // 모드마다 놓이는 물건
 props(){const s=this.sim,me=this.me.team,mk=(g,x,z)=>{const m=new T.Mesh(g,toon());m.add(new T.Mesh(g,this.ol));m.castShadow=true;m.position.set(x,0,z);this.S.add(m);return m},rg=(r,c,o,w=.06)=>{const m=new T.Mesh(w?new T.RingGeometry(r*(1-w),r,64).rotateX(-PI/2):new T.CircleGeometry(r,64).rotateX(-PI/2),new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false}));m.renderOrder=2;m.position.y=.06;this.S.add(m);return m};if(s.fg)this.fm=s.fg.map(f=>{const b=rg(1.3,f.team===me?col.al:col.en,.9,.12);b.position.set(f.hx,.05,f.hy);return mk(flagGeo(f.team===me?0:1),f.x,f.y)});if(s.zo){this.zr=[rg(s.zo.r,'#ffffff',.22,0),rg(s.zo.r,'#ffffff',1,.05)]}if(s.ba){this.bl=mk(ballGeo(),s.ba.x,s.ba.y);this.gl=[0,1].map(t=>mk(goalGeo(t===me?0:1),t?s.W-.1:.1,s.HH/2));this.br=rg(.55,'#ffd84a',.9,.16)}}
 aimMesh(){this.ag=this.zone();this.tel=[]}
-shape(k,u=this.me){const h=u.h;if(k==='s')return h.s.aim;if(k==='z')return h.s2.aim;if(k==='u')return h.u.aim;const A=h.a.aim,c=u.cmb||0,i=u===this.me?(this.sim.t-(u.cbT??-9)>2.6?0:c%A.length):(c||1)-1,o=A[i]||A[0];return u.rk===1?o:{...o,l:o.l&&o.l*u.rk,r:o.l||o.p?o.r:o.m?o.r:o.r*u.rk,d:o.d&&o.d*u.rk}}
+shape(k,u=this.me){const h=u.h;if(k==='s')return u.hm?{c:TAU,r:.9}:h.s.aim;if(k==='a'&&u.hm)return {c:1.5,r:1.7};if(k==='z')return h.s2.aim;if(k==='u')return h.u.aim;const A=h.a.aim,c=u.cmb||0,i=u===this.me?(this.sim.t-(u.cbT??-9)>2.6?0:c%A.length):(c||1)-1,o=A[i]||A[0];return u.rk===1?o:{...o,l:o.l&&o.l*u.rk,r:o.l||o.p?o.r:o.m?o.r:o.r*u.rk,d:o.d&&o.d*u.rk}}
 // 벽에 막히는 공격은 막히는 곳까지만 그린다
 reach(u,an,l){const s=this.sim;for(let q=.4;q<l;q+=.12)if(s.solid(u.x+Math.cos(an)*q,u.y+Math.sin(an)*q,1))return Math.max(.8,q+.15);return l}
 put(z,u,k,an,ds){const o=this.shape(k,u),v=z.material.uniforms;z.visible=true;z.position.set(u.x,.1,u.y);z.rotation.y=-an;if(o.c){v.k.value=0;v.a.value=o.c/2;v.r.value=o.r}else if(o.l){v.k.value=1;v.l.value=o.st&&!(k==='a'&&u.T.k==='gb')?this.reach(u,an,o.l):o.l;v.w.value=o.w}else{v.k.value=2;v.d.value=o.m?clamp(ds,1,o.d):o.p;v.r.value=o.r;v.l.value=o.m&&u===this.me?o.d:0}return v}
@@ -72,7 +73,7 @@ input(dt){const u=this.me,k=this.key;let x=(k.r?1:0)-(k.l?1:0),y=(k.d?1:0)-(k.u?
 // ── 사건을 화면으로
 vol(x,y){return clamp(1.15-hyp(x-this.ct.x,y-this.ct.y)/13,0,1)}
 near(x,y){return hyp(x-this.ct.x,(y-this.ct.y)*1.3)<13}
-on(e){if(this.on4(e)||this.on3(e)||this.on2(e))return;const s=this.sim,F=this.fx,u=e.u!=null?s.u[e.u]:null,h=e.u!=null?this.hs[e.u]:null,mine=u===this.me,C=u?this.skc(u,u.h.sg.c):'#fff';if(e.x!=null&&!this.near(e.x,e.y)&&!['die','brk','box','end'].includes(e.t))return;const v=e.x!=null?this.vol(e.x,e.y):u?this.vol(u.x,u.y):1;
+on(e){if(this.on5(e)||this.on4(e)||this.on3(e)||this.on2(e))return;const s=this.sim,F=this.fx,u=e.u!=null?s.u[e.u]:null,h=e.u!=null?this.hs[e.u]:null,mine=u===this.me,C=u?this.skc(u,u.h.sg.c):'#fff';if(e.x!=null&&!this.near(e.x,e.y)&&!['die','brk','box','end'].includes(e.t))return;const v=e.x!=null?this.vol(e.x,e.y):u?this.vol(u.x,u.y):1;
  if(u&&e.x==null&&!this.near(u.x,u.y)&&!['aw','rs'].includes(e.t))return;
  switch(e.t){
  case'tel':this.warn(u,'u',e.an,e.dist,.36);h.swing('cast',0,.4);if(u.team!==this.me.team)play('guard',v*.5);break;
@@ -166,10 +167,10 @@ tick(rd){if(this.dead)return;const s=this.sim,me=this.me;rd=Math.min(rd,.05);thi
  for(const i of s.it){let m=this.im.get(i);if(!m){m=this.solo(i.k==='gift'?this.giftG():i.k==='cube'?cubeGeo():laurelGeo(),i.x,i.y);this.im.set(i,m)}m.rotation.y+=rd*2.4;m.position.y=.14+Math.sin(this.T*4+i.x*3)*.07+Math.max(0,.35-i.t)*4;m.scale.setScalar(1.25)}for(const [i,m] of this.im)if(!s.it.includes(i)){this.S.remove(m);this.im.delete(i)}
  for(const [,b] of this.bm){const q=b.userData.h||0;if(q>0){b.userData.h=Math.max(0,q-rd*6);b.scale.set(1+q*.15,1-q*.16,1+q*.15)}}
  for(const z of s.zn){let m=this.zm.get(z);if(!m){const c=z.c||'#ffd84a';m=new T.Group();const a=new T.Mesh(new T.CircleGeometry(z.r,40).rotateX(-PI/2),this.fx.mat(c,.22)),b=new T.Mesh(new T.RingGeometry(z.r*.94,z.r,40).rotateX(-PI/2),this.fx.mat(z.team===me.team?'#ffffff':'#ff4a3a',.9));m.add(a,b);if(z.fx==='meteor'||z.fx==='axe'){const k=z.fx==='axe'?this.fx.mesh(weaponGeo(z.o.h),0,1):this.fx.mesh(rockGeo(),0,1);if(z.fx==='axe'){k.scale.setScalar(3.2);k.rotation.x=PI/2}m.add(k);m.userData.f=k}m.position.set(z.x,.07,z.y);this.S.add(m);this.zm.set(z,m);this.fx.rune(z.x,z.y,z.r,c,z.T)}m.children[0].scale.setScalar(Math.min(1,z.t/z.T*1.6+.1));if(m.userData.f){const q=Math.min(1,z.t/z.T);m.userData.f.position.y=.6+9*(1-q*q);if(z.fx==='meteor')m.userData.f.rotation.set(q*8,q*5,0)}}for(const [z,m] of this.zm)if(!s.zn.includes(z)){this.S.remove(m);this.zm.delete(z)}
- this.zoom+=(1-this.zoom)*Math.min(1,rd*3);this.tick2(rd,dt);this.tick3(rd);this.tick4(rd,dt);this.hzT(rd);this.telT(dt);this.w.tick(rd,me.ok?me:null,s);this.fx.tick(Math.min(rd,this.hs0>0?rd*.3:rd));if(this.sp&&!this.sp.ok)this.sp=null;this.follow(1-Math.exp(-rd*9));this.over(rd);this.mm=(this.mm||0)-rd;if(this.mm<=0){this.mm=.12;this.hudT();this.hud3();this.mmT()}
+ this.zoom+=(1-this.zoom)*Math.min(1,rd*3);this.tick2(rd,dt);this.tick3(rd);this.tick4(rd,dt);this.tick5(rd);this.hzT(rd);this.telT(dt);this.w.tick(rd,me.ok?me:null,s);this.fx.tick(Math.min(rd,this.hs0>0?rd*.3:rd));if(this.sp&&!this.sp.ok)this.sp=null;this.follow(1-Math.exp(-rd*9));this.over(rd);this.mm=(this.mm||0)-rd;if(this.mm<=0){this.mm=.12;this.hudT();this.hud3();this.mmT()}
  if(me.rank&&!this.endT&&s.mode==='solo')this.endT=.01;if(this.endT){this.endT+=rd;if(this.endT>1.9&&!this.done){this.done=1;this.onEnd(s)}}this.R.render(this.S,this.cam)}
 warm(){try{for(const h of this.hs)h.g.visible=true;this.follow(1);if(!Game.hot){Game.hot=1;// 효과를 미리 한 번 그려 두면 싸움 도중에 멈칫하지 않는다
 const F=this.fx,x=this.ct.x,y=this.ct.y;for(const k of Object.keys(EC))F.el(k,x,y,1);F.arc(x,y,0,2,2,'#fff');F.line(x,y,0,3,.5,'#fff');F.ring(x,y,2,'#fff');F.rune(x,y,2,'#fff');F.beam(x,y,1,'#fff','#fff');F.link(x,y,x+1,y,'#fff');for(const k of ['boom','slash','crack','blades','moon','pillar'])F.fin(k,x,y,'#fff','holy');for(const e of F.L){e.o.visible=true;e.f(e.o,.3);e.o.traverse(m=>{if(m.material)m.material.userData.keep=1})}this.R.render(this.S,this.cam);for(const e of F.L)this.S.remove(e.o);F.L=[];F.P=[];F.sh=0}this.R.render(this.S,this.cam)}catch(e){console.warn(e)}}
 dispose(){this.dead=1;this.look(0);clearTimeout(this.evt);$('#ev').className='';document.body.classList.remove('dead');this.mv.dispose();for(const [t,e,f,o] of this.L)t.removeEventListener(e,f,o);for(const h of this.hs)h.dispose();for(const c of this.cm.values())c.dispose();disposeTree(this.w.g);trimGeo();this.sun.shadow.map&&this.sun.shadow.map.dispose();this.x.clearRect(0,0,9999,9999);this.ptr={};document.body.classList.remove('pre')}}
 
-Object.assign(Game.prototype,VIEW,VIEW3);
+Object.assign(Game.prototype,VIEW,VIEW3,VIEW4);

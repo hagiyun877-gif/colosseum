@@ -60,6 +60,7 @@ drum0:[['천둥 사슴','북을 치면 번개가 친다',420,'#3a5aa0','#f4f0d0'
 fan0:[['깨진 거울의 여왕','조각난 거울이 몸을 감싼다',420,'#4a4a6a','#f4f8ff','#14101e','#5a3a7a','#ff9ae0','star','fly','crown','swarm','shadow','#e8e0f8']],
 car0:[['태양 전차','해를 싣고 하늘을 달리던 전차',650,'#d8861a','#fff4b0','#a02818','#ffb04a','#ffd84a','flame','sun','plume','lion','fire']],
 judge0:[['일식의 재판관','해와 달이 함께 지켜본다',650,'#2a2440','#ffe9b0','#14101e','#5a4a8a','#ffd07a','sunm','wing','halo','eagle','holy','#3a3050']],
+raijin:[['천둥새의 왕','폭풍을 몰고 다니는 새의 왕',650,'#3a2a8a','#ffe48a','#1a1048','#6a4ae0','#ffe95a','feather','wing','horn','eagle','bolt','#f4ecff']],
 pilum3:[['도깨비 불꽃','장난기 많은 도깨비 장인',280,'#2a7a6a','#c0ffe8','#3a1a4a','#2ab08a','#6affd0','lant','drum','oni','dragon','fire','#f0f8ff']]};
 const KEY=['a','b'];export const SKD={};for(const h of HEROES)SKD[h.id]=(D[h.id]||[]).map((a,i)=>({k:KEY[i],id:h.id,n:a[0],d:a[1],g:a[2],m:[a[3],a[4]],c:[a[5],a[6]],l:a[7],w:a[8],b:a[9],h:a[10],u:a[11],el:a[12],hc:a[13]}));
 export const skinOf=(id,k)=>k&&k!=='base'?(SKD[id]||[]).find(s=>s.k===k)||null:null;
