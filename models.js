@@ -14,8 +14,8 @@ const PI=Math.PI;export function M(x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=sx,sz=sx){
 const gm=(()=>{const n=64,d=new Uint8Array(n*4),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};for(let i=0;i<n;i++){const x=i/(n-1),v=.4+.16*ss(.05,.34,x)+.34*ss(.44,.6,x)+.1*ss(.72,.95,x);d[i*4]=d[i*4+1]=d[i*4+2]=v*255;d[i*4+3]=255}const t=new T.DataTexture(d,n,1);t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t})();
 // mt: 0 천, 1 금속, 2 살, 3 머리카락, 4 반들반들(눈·보석), 5 스스로 빛남
 // 로비와 승리 무대에서만 옷감 결, 쇠의 흠집 같은 잔무늬를 더한다
-let HQ=0;export const setHQ=v=>{HQ=v};export const TM={value:0};
-export function toon(o={}){const m=new T.MeshToonMaterial({vertexColors:true,gradientMap:gm,...o});m.userData.u={fl:{value:0},fc:{value:new T.Color('#ffffff')},rc:{value:new T.Color('#ffe8c0')},ra:{value:.34},op:{value:1},tm:TM,pw:{value:1},gp:{value:-1},ht:{value:0}};if(HQ){m.defines={...(m.defines||{}),HQ:''}}m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);s.vertexShader='attribute float mt;varying float vMt;varying vec3 vP;\n#ifdef HQ\nvarying vec3 vO;\n#endif\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvMt=mt;vP=position;\n#ifdef HQ\nvO=normal;\n#endif\n');s.fragmentShader=`varying float vMt;varying vec3 vP;uniform float fl;uniform vec3 fc;uniform vec3 rc;uniform float ra;uniform float op,tm,pw,gp,ht;
+let HQ=0,LO=0;export const setLO=v=>{LO=v};export const setHQ=v=>{HQ=v};export const TM={value:0};
+export function toon(o={}){const m=new T.MeshToonMaterial({vertexColors:true,gradientMap:gm,...o});m.userData.u={fl:{value:0},fc:{value:new T.Color('#ffffff')},rc:{value:new T.Color('#ffe8c0')},ra:{value:.34},op:{value:1},tm:TM,pw:{value:1},gp:{value:-1},ht:{value:0}};if(HQ)m.defines={...(m.defines||{}),HQ:''};else if(LO)m.defines={...(m.defines||{}),LO:''};m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);s.vertexShader='attribute float mt;varying float vMt;varying vec3 vP;\n#ifdef HQ\nvarying vec3 vO;\n#endif\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvMt=mt;vP=position;\n#ifdef HQ\nvO=normal;\n#endif\n');s.fragmentShader=`varying float vMt;varying vec3 vP;uniform float fl;uniform vec3 fc;uniform vec3 rc;uniform float ra;uniform float op,tm,pw,gp,ht;
 #ifdef HQ
 varying vec3 vO;
 float hs3(vec3 p){return fract(sin(dot(p,vec3(41.3,289.1,97.7)))*43758.5);}float ns3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hs3(i),hs3(i+vec3(1,0,0)),f.x),mix(hs3(i+vec3(0,1,0)),hs3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs3(i+vec3(0,0,1)),hs3(i+vec3(1,0,1)),f.x),mix(hs3(i+vec3(0,1,1)),hs3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -24,6 +24,9 @@ float hs3(vec3 p){return fract(sin(dot(p,vec3(41.3,289.1,97.7)))*43758.5);}float
 outgoingLight=mix(outgoingLight*vec3(.82,.78,1.08),outgoingLight*vec3(1.05,1.,.95),smoothstep(.35,.95,lum));
 vec3 Lv=normalize((viewMatrix*vec4(-.33,.86,.38,0.)).xyz),Hv=normalize(Lv+V);float nh=max(dot(Nn,Hv),0.);
 
+#ifdef LO
+if(vMt>4.5&&vMt<6.5)outgoingLight=diffuseColor.rgb*1.7;else if(vMt>.5&&vMt<1.5)outgoingLight=diffuseColor.rgb*(.4+.75*smoothstep(.3,.9,lum)+.55*smoothstep(.55,.95,reflect(-V,Nn).y))+vec3(pow(nh,24.)*.5);else if(vMt>3.5&&vMt<4.5)outgoingLight+=vec3(1.)*smoothstep(.86,.93,nh)*.75+diffuseColor.rgb*rm*rm*.5;else outgoingLight+=diffuseColor.rgb*rm*rm*.24;
+#else
 #ifdef HQ
 float fw=length(fwidth(vP))+1e-5,cv=smoothstep(10.,38.,length(fwidth(Nn))/fw)*smoothstep(.03,.004,fw);vec2 wp=abs(vO.y)>.7?vP.xz:abs(vO.x)>abs(vO.z)?vP.zy:vP.xy;
 #else
@@ -56,6 +59,7 @@ else{
 float wf=smoothstep(.016,.005,fw);outgoingLight*=1.+wf*(.055*sin(wp.x*255.)*sin(wp.y*255.)+.05*(ns3(vP*26.)-.5));
 #endif
 outgoingLight+=diffuseColor.rgb*(pow(rm,2.)*.2+pow(rm,5.)*.16);}
+#endif
 outgoingLight+=rc*ra*smoothstep(.55,.9,rm)*(.2+.8*max(0.,Nn.y))*(vMt>4.5&&vMt<5.5||vMt>7.5?0.:1.);if(ht>0.&&!(vMt>4.5&&vMt<5.5)){float q=ht*smoothstep(-.06,-.32,vP.y);outgoingLight=mix(outgoingLight,mix(vec3(1.05,.16,.03),vec3(1.5,.62,.16),q)*(.55+.55*nv),q*.88);}outgoingLight=mix(outgoingLight,fc,fl);if(op<.99){vec2 k=mod(floor(gl_FragCoord.xy),2.);float d=(k.x+k.y*2.+(k.x==k.y?0.:1.))/4.;if(d+.12>op)discard;}
 #include <opaque_fragment>`)};return m}
 // 외곽선은 검은 줄 대신 제 색의 짙은 그늘로 그린다

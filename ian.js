@@ -3,7 +3,7 @@ import * as T from './three.js';
 import {detKey,PB,sp,cy,tor,M} from './models.js';
 const PI=Math.PI,V3=(a)=>new T.Vector3(...a),LO=()=>!!detKey();
 // 겉감: a 진주 철판, b 둘째 철판, c 이음매, l 빛. bt: 둘째 철판의 재질(8 진주, 7 쇠)
-export const SUIT={'':{a:'#f3f5fa',b:'#b9c5de',c:'#2a2f3b',d:'#454d60',l:'#c8ff4a',h:'#f4ffd0',bt:8},a:{a:'#f7f4ee',b:'#ff8a2a',c:'#3a3e4a',d:'#5a606e',l:'#5ad8ff',h:'#e0f8ff',bt:8},b:{a:'#b5141e',b:'#f2c040',c:'#3a0a12',d:'#6a1a22',l:'#ffd84a',h:'#fff6c8',bt:7}};
+export const SUIT={'':{a:'#f3f5fa',b:'#b9c5de',c:'#2a2f3b',d:'#454d60',l:'#c8ff4a',h:'#f4ffd0',bt:8},a:{a:'#f7f4ee',b:'#ff8a2a',c:'#3a3e4a',d:'#5a606e',l:'#5ad8ff',h:'#e0f8ff',bt:8},b:{a:'#b5141e',b:'#f2c040',c:'#3a0a12',d:'#6a1a22',l:'#ffd84a',h:'#fff6c8',k:'#2f9dff',kh:'#dcf4ff',bt:7}};
 const Su=sk=>SUIT[sk||'']||SUIT[''];
 // ── 각진 입체의 모서리를 얇게 깎아 빛이 걸리게 한다
 const G0={},ck=(k,f)=>{k+=detKey();return G0[k]||(G0[k]=f())};
@@ -31,7 +31,7 @@ const mr=q=>q<0?M(0,0,0,0,0,0,-1,1,1):M();
 // 몸통 역삼각형의 세 꼭짓점: 두 어깨 끝과 허리
 export const KP3=[[-.335,.405,.17],[.335,.405,.17],[0,-.035,.292]];
 // 작은 동력원 하나: 육각 테 안에 빛나는 알
-export const coreB=(b,S,m,s=1)=>{const A=(g,c,x,t)=>b.add(g,c,m.clone().multiply(x),undefined,t),k=M(0,0,0,PI/2,0,0,s);A(ck('co',()=>hex([[-.02,.066,.066],[.012,.06,.06],[.02,.046,.046]],6,.006)),S.d,k,7);A(ck('co2',()=>hex([[.0,.036,.036],[.026,.036,.036],[.036,.022,.022]],6,.004)),S.l,k,6);A(sp(.016*s,8),S.h,M(0,0,.032*s),6)};
+export const coreB=(b,S,m,s=1)=>{const A=(g,c,x,t)=>b.add(g,c,m.clone().multiply(x),undefined,t),k=M(0,0,0,PI/2,0,0,s);A(ck('co',()=>hex([[-.02,.066,.066],[.012,.06,.06],[.02,.046,.046]],6,.006)),S.d,k,7);A(ck('co2',()=>hex([[.0,.036,.036],[.026,.036,.036],[.036,.022,.022]],6,.004)),S.k||S.l,k,6);A(sp(.016*s,8),S.kh||S.h,M(0,0,.032*s),6)};
 // 다른 괴수도 같은 도구로 만든다
 export const KIT={bev,pan,loft,hex,box,wire,ck,LO};
 // 가슴의 세 점을 잇는 선. 몸에서 살짝 떠 있다
@@ -43,20 +43,21 @@ head(b,l,sk){const S=Su(sk),A=(g,c,m,t=8)=>b.add(g,c,m,undefined,t);
   A(sp(.42,22),S.a,M(0,.03,-.03));A(new T.SphereGeometry(.392,30,18,PI*.16,PI*.68,PI*.25,PI*.5),'#16304e',M(0,.03,.06),7);A(tor(.345,.034,PI*2,40),S.b,M(0,.02,.262,-.02,0,0,1.12,.94,1));A(ck('ahc',()=>hex([[-.06,.3,.28],[.0,.4,.38],[.05,.36,.34]],12,.01)),S.b,M(0,-.31,-.02));
   for(const q of [-1,1]){A(ck('ear',()=>hex([[-.05,.12,.12],[.03,.11,.11],[.055,.07,.07]],8,.01)),S.b,M(q*.42,.03,-.02,0,0,-q*PI/2));A(cy(.012,.016,.3,8),S.c,M(q*.46,.26,-.06,0,0,-q*.15),7);A(sp(.032,10),S.l,M(q*.485,.42,-.06),6)}
   A(wire(Array.from({length:13},(_,i)=>{const a=(i/12-.5)*1.9;return [0,.03+Math.sin(-a)*.395,.06+Math.cos(a)*.4]}),.017),S.l,null,(x,y)=>lin(y,.4,-.35,0,.3));return}
- const Y=[-.345,-.2,-.03,.11,.265,.395],tz=[.3,.5,.585,.54,.38,.1],C=[[.115,.19],[.205,.27],[.27,.285],[.285,.225],[.23,.12],[.1,-.03]],D=[[.195,-.01],[.325,-.01],[.395,-.03],[.392,-.05],[.315,-.08],[.13,-.13]],E=[[.15,-.19],[.255,-.27],[.325,-.315],[.32,-.33],[.245,-.3],[.1,-.22]],B=[-.235,-.345,-.41,-.425,-.375,-.25],lv=(i,x0,k=1,dy=0)=>[[x0,Y[i]+dy,tz[i]*k],[C[i][0]*k,Y[i]+dy,C[i][1]*k],[D[i][0]*k,Y[i]+dy,D[i][1]*k],[E[i][0]*k,Y[i]+dy,E[i][1]*k],[x0*.7,Y[i]+dy,B[i]*k],[0.004,Y[i]+dy,-.05]];
- A(ck('hin',()=>hex([[-.33,.15,.2],[-.1,.31,.36],[.15,.3,.36],[.36,.1,.16]],8,.01)),S.c,M(0,0,.01),7);
+ const Y=[-.345,-.2,-.03,.11,.265,.395],tz=[.265,.395,.438,.425,.335,.095],C=[[.115,.185],[.205,.262],[.27,.28],[.285,.225],[.23,.12],[.1,-.03]],D=[[.195,-.01],[.325,-.01],[.395,-.03],[.392,-.05],[.315,-.08],[.13,-.13]],E=[[.15,-.19],[.255,-.27],[.325,-.315],[.32,-.33],[.245,-.3],[.1,-.22]],B=[-.235,-.345,-.41,-.425,-.375,-.25],lv=(i,x0,k=1,dy=0)=>[[x0,Y[i]+dy,tz[i]*k],[C[i][0]*k,Y[i]+dy,C[i][1]*k],[D[i][0]*k,Y[i]+dy,D[i][1]*k],[E[i][0]*k,Y[i]+dy,E[i][1]*k],[x0*.7,Y[i]+dy,B[i]*k],[0.004,Y[i]+dy,-.05]];
+ A(ck('hin',()=>hex([[-.33,.13,.17],[-.1,.29,.315],[.15,.28,.3],[.36,.1,.14]],8,.01)),S.c,M(0,0,.01),7);
  for(const q of [-1,1]){const m=mr(q);
   A(ck('hj',()=>loft([lv(0,.021,.97),lv(1,.021,.99),[...lv(2,.021,.985,-.035)]],.012)),S.a,m);// 턱
   A(ck('hs',()=>loft([lv(2,.021,1.035,.0),lv(3,.021,1.045),lv(4,.021,1.045),lv(5,.021,1.04)],.014)),S.a,m);// 머리
   // 볼과 관자놀이에 겹친 판
-  A(ck('hc',()=>pan([[.085,-.055,.51],[.25,-.03,.325],[.335,-.06,.13],[.3,-.2,.11],[.19,-.27,.25],[.085,-.2,.44]],[.235,-.13,.33],[-.05,0,-.06],.009)),S.b,m,S.bt);
+  A(ck('hc',()=>pan([[.085,-.055,.405],[.25,-.03,.312],[.335,-.06,.13],[.3,-.2,.11],[.19,-.27,.236],[.085,-.2,.366]],[.235,-.13,.325],[-.05,0,-.06],.009)),S.b,m,S.bt);
   A(ck('ht',()=>pan([[.3,.06,.235],[.418,.075,-.02],[.45,.2,-.27],[.40,.235,-.3],[.335,.18,-.02]],[.395,.135,-.02],[-.05,-.02,0],.008)),S.b,m,S.bt);
-  A(ck('hf',()=>pan([[.045,.34,.25],[.095,.385,.06],[.085,.455,-.3],[.05,.445,-.3],[.028,.4,.06]],[.066,.435,.0],[-.006,-.09,-.01],.006)),S.a,m);// 머리 위 날
+  A(ck('hf',()=>pan([[.045,.34,.232],[.095,.385,.06],[.085,.455,-.3],[.05,.445,-.3],[.028,.4,.06]],[.066,.435,.0],[-.006,-.09,-.01],.006)),S.a,m);// 머리 위 날
   A(ck('hb',()=>pan([[.06,-.02,-.415],[.24,-.02,-.36],[.27,-.2,-.25],[.16,-.3,-.23],[.05,-.28,-.265]],[.15,-.14,-.365],[0,0,.06],.008)),S.b,m,S.bt);// 뒷덜미
   coreB(b,S,M(q*.412,.02,-.04,0,q*PI/2),.82);
   A(wire([[.325,-.04,.17],[.415,-.02,-.04],[.35,-.02,-.33],[.1,-.02,-.425]],.0085),S.l,m,(x,y,z)=>lin(z,.2,-.45,.2,.6))}
  // 세로 빛줄기
- const Z=y=>{for(let i=0;i<5;i++)if(y<=Y[i+1]){const k=(y-Y[i])/(Y[i+1]-Y[i]);return (tz[i]+(tz[i+1]-tz[i])*k)*(y>-.03?1.035:.985)}return tz[5]};const n=LO()?7:20,L=Array.from({length:n+1},(_,i)=>{const y=.375-i/n*.705;return [0,y,Z(y)-.008]});A(wire(L,.0195),S.l,null,(x,y)=>lin(y,.38,-.33,0,.32));A(wire(L.slice(1,-1).map(p=>[0,p[1],p[2]+.014]),.0075),S.h,null,6)},
+ const Z=y=>{for(let i=0;i<5;i++)if(y<=Y[i+1]){const k=(y-Y[i])/(Y[i+1]-Y[i]);return (tz[i]+(tz[i+1]-tz[i])*k)*(y>-.03?1.035:.985)}return tz[5]};const n=LO()?7:20,L=Array.from({length:n+1},(_,i)=>{const y=.375-i/n*.705;return [0,y,Z(y)-.008]});A(wire(L,.0195),S.l,null,(x,y)=>lin(y,.38,-.33,0,.32));A(wire(L.slice(1,-1).map(p=>[0,p[1],p[2]+.014]),.0075),S.h,null,6);
+ const at=(x,y)=>{let i=2;while(i<4&&y>Y[i+1])i++;const k=(y-Y[i])/(Y[i+1]-Y[i]),f=(a,b)=>(a+(b-a)*k)*1.043,t=f(tz[i],tz[i+1]),cx=f(C[i][0],C[i+1][0]),cz=f(C[i][1],C[i+1][1]),dx=f(D[i][0],D[i+1][0]),dz=f(D[i][1],D[i+1][1]),a=Math.abs(x);return a<cx?t+(cz-t)*(a-.02)/(cx-.02):cz+(dz-cz)*(a-cx)/(dx-cx)},EY=[-.315,-.293,-.2,-.1,-.02,.02,.1,.2,.293,.315].map(x=>{const y=.052+.16*Math.abs(x);return [x,y,at(x,y)+(LO()?.014:.003)]});A(wire(EY,LO()?.011:.0078),S.l,null,x=>lin(Math.abs(x),0,.32,.12,.3))},
 // 몸통
 body(b,l,bw,sk){const S=Su(sk),A=(g,c,m,t=8)=>b.add(g,c,m,undefined,t);
  A(ck('bc',()=>hex([[-.14,.2,.17],[.02,.215,.18],[.2,.265,.19],[.4,.27,.17],[.48,.15,.13]],10,.012)),S.c,null,7);
@@ -105,9 +106,37 @@ leg(b,l,bw,sk){const S=Su(sk),A=(g,c,m,t=8)=>b.add(g,c,m,undefined,t),ph=(x,y)=>
  A(ck('hv',()=>loft([[[-.12,-.462,-.17],[.12,-.462,-.17],[.14,-.462,.1],[0,-.462,.28],[-.14,-.462,.1]],[[-.09,-.49,-.13],[.09,-.49,-.13],[.1,-.49,.08],[0,-.49,.21],[-.1,-.49,.08]]],.007)),S.d,null,7);A(ck('hv2',()=>loft([[[-.07,-.488,-.1],[.07,-.488,-.1],[.08,-.488,.07],[0,-.488,.17],[-.08,-.488,.07]],[[-.055,-.5,-.08],[.055,-.5,-.08],[.06,-.5,.05],[0,-.5,.13],[-.06,-.5,.05]]],0)),S.l,null,6);A(wire([[-.122,-.458,-.172],[.122,-.458,-.172],[.142,-.458,.1],[0,-.458,.284],[-.142,-.458,.1],[-.122,-.458,-.172]],.008),S.l,null,()=>.85);
  for(const q of [-1,1])A(wire([[q*.1,.01,.05],[q*.126,-.08,.045],[q*.09,-.18,.075],[q*.108,-.26,.075],[q*.08,-.37,.09]],.0085),S.l,null,ph)},
 parts:{
+ap:['bd',(b,l,bw,sk)=>{for(let i=0;i<4;i++){const [u,f]=armF(i);armU(sub(b,u),Su(sk));armL(sub(b,f),Su(sk))}}],
+u0:['bd',(b,l,bw,sk)=>armU(b,Su(sk))],v0:['bd',(b,l,bw,sk)=>armL(b,Su(sk))],u1:['bd',(b,l,bw,sk)=>armU(b,Su(sk))],v1:['bd',(b,l,bw,sk)=>armL(b,Su(sk))],u2:['bd',(b,l,bw,sk)=>armU(b,Su(sk))],v2:['bd',(b,l,bw,sk)=>armL(b,Su(sk))],u3:['bd',(b,l,bw,sk)=>armU(b,Su(sk))],v3:['bd',(b,l,bw,sk)=>armL(b,Su(sk))],
 k0:['bd',(b,l,bw,sk)=>coreB(b,Su(sk),M(...KP3[0],-.25,-.5),1)],k1:['bd',(b,l,bw,sk)=>coreB(b,Su(sk),M(...KP3[1],-.25,.5),1)],k2:['bd',(b,l,bw,sk)=>coreB(b,Su(sk),M(...KP3[2],.06,0),1.12)],
 tR:['aR',(b,l,bw,sk)=>hand3(b,Su(sk),-1)],tL:['aL',(b,l,bw,sk)=>hand3(b,Su(sk),1)],
 w0:['bd',(b,l,bw,sk)=>wing(b,Su(sk),-1,1)],w1:['bd',(b,l,bw,sk)=>wing(b,Su(sk),1,1)],w2:['bd',(b,l,bw,sk)=>wing(b,Su(sk),-1,.78)],w3:['bd',(b,l,bw,sk)=>wing(b,Su(sk),1,.78)]}};
+// ── 등의 로봇 팔: 위팔(원점에서 +y로 .6)과 아래팔(.5), 끝에는 세 갈래 발사구
+function armU(b,S){const A=(g,c,m,t=8)=>b.add(g,c,m,undefined,t),z=M(0,0,0,0,0,PI/2);
+ A(ck('a0',()=>hex([[-.05,.062,.062],[.05,.062,.062]],8,.008)),S.d,z,7);A(ck('a1',()=>loft([[[-.032,.03,.028],[.032,.03,.028],[.032,.03,-.032],[-.032,.03,-.032]],[[-.026,.58,.024],[.026,.58,.024],[.026,.58,-.026],[-.026,.58,-.026]]],.006)),S.c,null,7);
+ A(ck('a2',()=>pan([[-.05,.07,.03],[.05,.07,.03],[.072,.2,.026],[.046,.46,.026],[-.046,.46,.026],[-.072,.2,.026]],[0,.22,.088],[0,0,-.045],.008)),S.a,null);
+ A(ck('a3',()=>pan([[-.045,.44,.03],[.045,.44,.03],[.056,.53,.03],[0,.6,.03],[-.056,.53,.03]],[0,.5,.078],[0,0,-.04],.007)),S.b,null,S.bt);
+ A(cy(.013,.013,.36,6),S.d,M(0,.27,-.052),7);A(cy(.02,.02,.16,6),S.c,M(0,.18,-.052),7);
+ A(ck('a4',()=>hex([[-.05,.056,.056],[.05,.056,.056]],8,.008)),S.d,M(0,.6,0,0,0,PI/2),7);for(const q of [-1,1]){coreB(b,S,M(q*.045,.6,0,0,q*PI/2),.62);A(wire([[q*.05,.085,.034],[q*.073,.2,.03],[q*.047,.45,.03]],.0075),S.l,null,(x,y)=>lin(y,0,.6,.3,.6))}}
+function armL(b,S){const A=(g,c,m,t=8)=>b.add(g,c,m,undefined,t);
+ A(ck('a5',()=>loft([[[-.028,.02,.026],[.028,.02,.026],[.028,.02,-.026],[-.028,.02,-.026]],[[-.024,.36,.022],[.024,.36,.022],[.024,.36,-.022],[-.024,.36,-.022]]],.005)),S.c,null,7);
+ A(ck('a6',()=>pan([[-.042,.05,.028],[.042,.05,.028],[.062,.14,.028],[.036,.33,.028],[-.036,.33,.028],[-.062,.14,.028]],[0,.15,.08],[0,0,-.045],.007)),S.a,null);
+ A(ck('a7',()=>hex([[.33,.036,.036],[.36,.06,.06],[.4,.06,.06],[.415,.045,.045]],6,.007)),S.d,null,7);A(ck('a8',()=>hex([[.41,.034,.034],[.45,.03,.03],[.475,.012,.012]],6,0)),S.l,null,6);
+ for(let i=0;i<3;i++)A(ck('a9',()=>loft([[[-.024,.37,.05],[.024,.37,.05],[.02,.37,.078],[-.02,.37,.078]],[[-.022,.45,.07],[.022,.45,.07],[.016,.45,.1],[-.016,.45,.1]],[[-.006,.56,.03],[.006,.56,.03],[.005,.56,.045],[-.005,.56,.045]]],.006)),i?S.a:S.b,M(0,0,0,0,i*PI*2/3),i?8:S.bt);
+ for(const q of [-1,1])A(wire([[q*.043,.06,.032],[q*.063,.14,.032],[q*.037,.32,.032]],.007),S.l,null,(x,y)=>lin(y,0,.4,.6,1))}
+// 팔마다 뿌리, 접은 방향, 편 자리. e: 펴진 정도 0~1
+const AP=[[-1,.24,.4,-.235],[1,.24,.4,-.235],[-1,.285,.16,-.19],[1,.285,.16,-.19]],X1=new T.Vector3(),X2=new T.Vector3(),X3=new T.Vector3(),X4=new T.Vector3(),XP=new T.Vector3(),XE=new T.Vector3(),XF=new T.Vector3(),XM=new T.Matrix4(),XQ=new T.Quaternion();
+const bz=(o,a,m,b,t)=>{const u=1-t;return o.set(a[0]*u*u+2*u*t*m[0]+b.x*t*t,a[1]*u*u+2*u*t*m[1]+b.y*t*t,a[2]*u*u+2*u*t*m[2]+b.z*t*t).normalize()};
+// y축은 팔의 방향, z축은 겉철판이 보는 쪽
+const aimY=(q,d,rx,ry,rz)=>{X3.set(rx,ry,rz).addScaledVector(d,-(rx*d.x+ry*d.y+rz*d.z)).normalize();X4.copy(d).cross(X3);XM.makeBasis(X4,d,X3);return q.setFromRotationMatrix(XM)};
+function armS(i,e,out,iq,wob=0,rec=0){const [q,x,y,z]=AP[i],up=i<2;XP.set(q*x,y,z);
+ // 편 자세: 끝의 자리와 겨누는 곳(몸이 돌아가도 앞을 본다)
+ const Tp=XF.set(q*(up?.78:.66),(up?.8:.02)+wob,(up?.27:.3)-rec*.16);const d2=X1.set(q*.04,.31,1.75).sub(Tp).normalize();if(iq){d2.applyQuaternion(iq);Tp.applyQuaternion(iq)}XE.copy(Tp).addScaledVector(d2,-.5*1.05);const d1=X2.copy(XE).sub(XP),L=d1.length();d1.divideScalar(L);
+ const e1=Math.min(1,e*1.35),e2=Math.max(0,Math.min(1,e*1.35-.35)),E1=e1*e1*(3-2*e1),E2=e2*e2*(3-2*e2),s1=.6+(Math.min(1.35,L/.6)-.6)*E1,s2=.72+.33*E2;
+ const a=bz(out.d1,[q*.05,-1,0],up?[q*1.1,.1,-.5]:[q*1,-.5,-.3],d1,E1);out.p1.copy(XP);out.s1=s1;aimY(out.q1,a,q*.35*E1,up?E1*.9:-E1*.5,-1+.6*E1);
+ out.p2.copy(XP).addScaledVector(a,.6*s1);out.p2.z-=.075*(1-E1);const f=bz(out.d2,[0,1,-.02],up?[q*.5,1,-.5]:[q*1,.3,-.4],d2,E2);out.s2=s2;aimY(out.q2,f,q*(.25+.5*E2),up?E2*.9:-E2*.6,-1+E2)}
+const AO=()=>({p1:new T.Vector3(),p2:new T.Vector3(),q1:new T.Quaternion(),q2:new T.Quaternion(),d1:new T.Vector3(),d2:new T.Vector3(),s1:1,s2:1}),ao=AO();
+const armF=i=>{armS(i,0,ao);return [new T.Matrix4().compose(ao.p1,ao.q1,X1.set(1,ao.s1,1)),new T.Matrix4().compose(ao.p2,ao.q2,X1.set(1,ao.s2,1))]};
 // 손등의 삼각형
 function hand3(b,S,q){const m=mr(q).multiply(M(0,-.425,.135,-.42)).multiply(M(0,.03,.103)),t=[[-.046,.03,0],[.046,.03,0],[0,-.045,0]];b.add(wire([...t,t[0]],.0085),S.l,m,undefined,6);b.add(pan(t.map(p=>[p[0]*.62,p[1]*.62,-.004]),null,[0,0,-.006],0),S.h,m,undefined,6)}
 // 빛 날개판: 진주 뼈대에 빛 판. 뿌리는 원점, 끝은 위쪽
@@ -129,7 +158,9 @@ export function poseI(h,dt,V,st,sw){const t=h.T,A=h.atk,e9=(a,b,r)=>a+(b-a)*Math
  if(st.stun){h.aR.rotation.set(-.1,0,-.3);h.aL.rotation.set(-.1,0,.3)}if(st.win){h.aR.rotation.set(-.2,0,-1.05-Math.sin(t*2)*.05);h.aL.rotation.set(-.2,0,1.05+Math.sin(t*2)*.05);tr=tl=1;h.r.position.y+=.1}
  for(const [q,v] of [[pt.tR,tr],[pt.tL,tl]]){q.v9=e9(q.v9||0,v,16);q.visible=q.v9>.06;}
  // 날개: 접혀 있다가 필살기가 차면 펴진다
- h.wq=e9(h.wq??0,st.full||st.win?1:0,4.5);const w=h.wq,fl=Math.sin(t*2.1)*.05*w;for(let i=0;i<4;i++){const q=i%2?1:-1,up=i<2,g=pt['w'+i],a0=Math.PI-(up?.2:.08),a1=up?.72:1.62;g.position.set(q*.1,up?.35:.19,-.285-.02*w);const e=w*w*(3-2*w);g.rotation.set(up?-.1-.1*w:-.06,q*(.12+.38*e),-q*(a0+(a1-a0)*e+fl));g.scale.setScalar(.72+.5*e)}
+ h.wq=e9(h.wq??0,(st.full||st.win)&&ch==null&&!(h.ho9>0)?1:0,ch!=null?9:4.5);const w=h.wq,fl=Math.sin(t*2.1)*.05*w;for(let i=0;i<4;i++){const q=i%2?1:-1,up=i<2,g=pt['w'+i],a0=Math.PI-(up?.2:.08),a1=up?.72:1.62;g.position.set(q*.1,up?.35:.19,-.285-.02*w);const e=w*w*(3-2*w);g.rotation.set(up?-.1-.1*w:-.06,q*(.12+.38*e),-q*(a0+(a1-a0)*e+fl));g.scale.setScalar(.72+.5*e)}
+ // 로봇 팔: 과열 광선을 모으면 차례로 펴지고, 쏘고 나면 다시 접힌다
+ h.ho9=Math.max(0,(h.ho9||0)-dt);h.rc9=Math.max(0,(h.rc9||0)-dt*2.6);const on=ch!=null||h.ho9>0||st.show&&t%12>8;h.ax=Math.max(0,Math.min(1.36,(h.ax||0)+dt*(on?ch!=null||h.ho9>0?5.2:2.6:-2.6)));{const op=h.ax>0;pt.ap.visible=!op;if(op)XQ.copy(h.bd.quaternion).invert();for(let i=0;i<4;i++){const u=pt['u'+i],v=pt['v'+i];u.visible=v.visible=op;if(!op)continue;const e=Math.max(0,Math.min(1,h.ax-i*.12)),k=ch||0;armS(i,e,ao,XQ,Math.sin(t*2.3+i*1.7)*.014+Math.sin(t*41+i*2.1)*.007*k,h.rc9*h.rc9);u.position.copy(ao.p1);u.quaternion.copy(ao.q1);u.scale.set(1,ao.s1,1);v.position.copy(ao.p2);v.quaternion.copy(ao.q2);v.scale.set(1,ao.s2,1)}}
  // 빛의 세기: 체력이 낮으면 약해진다. 천천히 바뀌어 깜빡이지 않는다
  u9.pw.value=e9(u9.pw.value,(st.low?.42:1)*(st.hot?.75:1),2.5);if(h.am9){h.am9[0].userData.u.gp.value=gr;h.am9[1].userData.u.gp.value=gl;const H=st.hot||0;for(const m of h.am9)m.userData.u.ht.value=H}}
 
